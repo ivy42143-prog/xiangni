@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -11,17 +11,17 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>想你</title>
+<title>想你 · Скучаю · Miss you</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Long+Cang&family=Mrs+Saint+Delafield&family=Manrope:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Long+Cang&family=Marck+Script&family=Mrs+Saint+Delafield&family=Manrope:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 /*
 VOICE: 安静、温柔、手作感——一根红线，一点粉
 IDEA: 一根红线在压纹纸上勾出一颗心，按下去，Ta 的锁屏就亮起来
 PICTURE: 中央一颗红线手绘心，背后是喷枪般毛绒的粉色心；四周漂浮柔软的小心
-COLOUR and TYPE: 纸白 #fbf6f5，粉 #f2a3b8，玫瑰 #e0708b，线红 #d42a33；Long Cang / Mrs Saint Delafield / Manrope
-LAYOUT: 单列居中：标题—大心—话语—自定义—最近记录—设置
+COLOUR and TYPE: 纸白 #fbf6f5，粉 #f2a3b8，玫瑰 #e0708b，线红 #d42a33；Long Cang / Marck Script / Mrs Saint Delafield / Manrope
+LAYOUT: 顶部玻璃语言切换，单列居中：标题—大心—话语—自定义—记录—设置
 */
 :root{color-scheme:light;--paper:#fbf6f5;--ink:#5a3a42;--mute:#a8939a;--red:#d42a33;--pink:#f2a3b8;--rose:#e0708b;--glass:rgba(255,255,255,.62)}
 *{box-sizing:border-box;min-width:0}
@@ -34,9 +34,15 @@ padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-
 background:radial-gradient(closest-side,rgba(244,170,190,.42),rgba(244,170,190,.14) 55%,transparent);animation:breathe 7s ease-in-out infinite}
 @keyframes breathe{50%{transform:translate(-50%,-50%) scale(1.08);opacity:.8}}
 canvas#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
-main{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:26px 18px 48px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.langs{position:relative;z-index:2;display:flex;gap:4px;padding:5px;border-radius:999px;margin:16px auto 0;width:max-content;background:var(--glass);
+border:1px solid rgba(212,42,51,.12);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 8px 28px rgba(200,110,130,.12)}
+.langs button{font:500 14px Manrope,system-ui,sans-serif;color:var(--mute);background:transparent;border:0;border-radius:999px;min-height:38px;padding:0 14px;cursor:pointer;transition:background .35s,color .35s}
+.langs button[aria-pressed=true]{background:var(--rose);color:#fff}
+main{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:14px 18px 48px;display:flex;flex-direction:column;align-items:center;gap:18px}
 [hidden]{display:none!important}
-h1{margin:0;font:400 clamp(44px,12vw,64px)/1.1 "Long Cang",cursive;color:var(--rose);letter-spacing:.08em;text-align:center}
+h1{margin:0;font:400 clamp(44px,12vw,64px)/1.1 "Long Cang",cursive;color:var(--rose);letter-spacing:.08em;text-align:center;text-wrap:balance}
+:lang(ru) h1{font-family:"Marck Script",cursive;letter-spacing:0;font-size:clamp(42px,11vw,60px)}
+:lang(en) h1{font-family:"Mrs Saint Delafield",cursive;letter-spacing:0;font-size:clamp(56px,15vw,84px)}
 .status{margin:-6px 0 0;font-size:13px;font-weight:300;color:var(--mute);display:flex;align-items:center;gap:7px}
 .dot{width:7px;height:7px;border-radius:50%;background:#d8c9cd;transition:.4s}
 .dot.on{background:var(--rose);box-shadow:0 0 0 4px rgba(224,112,139,.18)}
@@ -46,45 +52,55 @@ h1{margin:0;font:400 clamp(44px,12vw,64px)/1.1 "Long Cang",cursive;color:var(--r
 #heart .fuzz{transform-origin:150px 130px;animation:pulse 2.6s ease-in-out infinite}
 @keyframes pulse{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.06);opacity:1}}
 path.line{fill:none;stroke:var(--red);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
-#heart .word{position:absolute;left:0;right:0;top:41%;text-align:center;font:400 clamp(30px,9vw,42px)/1 "Long Cang",cursive;color:#fff;text-shadow:0 1px 10px rgba(212,42,51,.35);pointer-events:none}
+#heart .word{position:absolute;left:18%;right:18%;top:41%;text-align:center;font:400 clamp(30px,9vw,42px)/1 "Long Cang",cursive;color:#fff;text-shadow:0 1px 10px rgba(212,42,51,.35);pointer-events:none}
+:lang(ru) #heart .word,:lang(en) #heart .word{font-family:"Marck Script",cursive;font-size:clamp(24px,7vw,32px);top:38%}
 #heart:focus-visible{outline:2px dashed var(--red);outline-offset:6px;border-radius:24px}
 .tap{margin:-8px 0 0;font-size:13px;font-weight:300;color:var(--mute);text-align:center}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:5px;border-radius:26px;background:var(--glass);
 border:1px solid rgba(212,42,51,.12);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 8px 28px rgba(200,110,130,.12)}
 .chips button{font:500 15px Manrope,"PingFang SC",sans-serif;color:var(--mute);background:transparent;border:0;border-radius:999px;min-height:42px;padding:0 15px;cursor:pointer;transition:background .35s,color .35s}
 .chips button[aria-pressed=true]{background:var(--rose);color:#fff}
-button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 .row{display:flex;gap:8px;width:100%}
-input{flex:1;height:46px;border-radius:999px;border:1px solid rgba(212,42,51,.16);background:var(--glass);color:var(--ink);padding:0 18px;
+input,select{flex:1;height:46px;border-radius:999px;border:1px solid rgba(212,42,51,.16);background:var(--glass);color:var(--ink);padding:0 18px;
 font:16px Manrope,"PingFang SC",sans-serif;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+select{appearance:none;-webkit-appearance:none;cursor:pointer}
 input::placeholder{color:#c3b1b6}
-.btn{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--red);background:transparent;
-color:var(--red);font:500 15px Manrope,"PingFang SC",sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--red);background:transparent;
+color:var(--red);font:500 15px Manrope,"PingFang SC",sans-serif;cursor:pointer;text-decoration:none;text-align:center}
 .btn.fill{background:var(--rose);border-color:var(--rose);color:#fff}
+.btn.ghost{border-color:transparent;color:var(--mute)}
 .card{width:100%;background:var(--glass);border:1px solid rgba(212,42,51,.1);border-radius:22px;padding:16px 20px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.card h2{margin:0 0 6px;font:400 26px/1.2 "Long Cang",cursive;color:var(--rose);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.card h2{margin:0 0 6px;font:400 26px/1.2 "Long Cang",cursive;color:var(--rose);display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+:lang(ru) .card h2,:lang(en) .card h2{font-family:"Marck Script",cursive}
 .card h2 small{font:300 13px Manrope,"PingFang SC",sans-serif;color:var(--mute)}
 .card p{margin:0 0 10px;font-size:14px;font-weight:300;color:var(--ink)}
+.lbl{font-size:13px;color:var(--mute);margin:0 0 4px 6px;display:block}
 #log{list-style:none;margin:0;padding:0}
 #log li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px dashed rgba(212,42,51,.15);font-size:15px}
 #log li:first-child{border-top:0}
 #log .me .t{color:var(--mute)}
-#log .t b{font-weight:500;color:var(--red);margin-right:4px}#log .me .t b{color:var(--mute)}
+#log .t b{font-weight:500;color:var(--red);margin-right:6px}#log .me .t b{color:var(--mute)}
 #log .w{color:var(--mute);font-size:12px;white-space:nowrap;font-weight:300}
 .empty{color:var(--mute);font-size:14px;font-weight:300;margin:0}
 ol.steps{margin:0;padding-left:1.3em;font-size:14px;font-weight:300;display:grid;gap:10px}
 ol.steps b{font-weight:500}
-ol.steps .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-ol.steps .btn{height:38px;font-size:14px;padding:0 14px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.acts .btn{min-height:38px;font-size:14px;padding:0 14px}
 code{font:500 13px ui-monospace,Menlo,monospace;background:rgba(224,112,139,.1);color:var(--red);padding:2px 6px;border-radius:6px;overflow-wrap:anywhere}
 .linkbox{font:13px ui-monospace,Menlo,monospace;background:rgba(255,255,255,.7);border:1px dashed rgba(212,42,51,.25);border-radius:12px;padding:10px 12px;overflow-wrap:anywhere;margin:6px 0 8px;user-select:all}
+#diag{margin-top:12px;font-size:14px;font-weight:300;display:grid;gap:6px}
+#diag div{display:flex;gap:8px;align-items:flex-start}
+#diag i{font-style:normal;flex:none;width:1.2em;text-align:center}
+#diag .ok i{color:#3a9b6b}#diag .bad i{color:var(--red)}#diag .wait i{color:var(--mute)}
+#diag .tipbox{display:block;background:rgba(224,112,139,.08);border-radius:12px;padding:10px 12px;line-height:1.7}
 details summary{cursor:pointer;color:var(--mute);font-size:14px;list-style:none;text-align:center}
 details summary::-webkit-details-marker{display:none}
 details[open] summary{margin-bottom:10px}
 .sig{font:400 34px/1 "Mrs Saint Delafield",cursive;color:var(--red);opacity:.8;margin-top:4px;text-align:center}
-#toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translate(-50%,16px);opacity:0;z-index:6;
-background:rgba(255,255,255,.88);color:var(--ink);border:1px solid rgba(212,42,51,.15);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-padding:9px 20px;border-radius:999px;font-size:14px;transition:.3s;pointer-events:none;white-space:nowrap;box-shadow:0 8px 24px rgba(200,110,130,.15)}
+#toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translate(-50%,16px);opacity:0;z-index:6;max-width:92vw;text-align:center;
+background:rgba(255,255,255,.9);color:var(--ink);border:1px solid rgba(212,42,51,.15);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+padding:9px 20px;border-radius:999px;font-size:14px;transition:.3s;pointer-events:none;box-shadow:0 8px 24px rgba(200,110,130,.15)}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 #cap{position:fixed;inset:0;z-index:4;display:grid;place-items:center;background:rgba(251,246,245,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .6s}
 #cap.show{opacity:1;pointer-events:auto}
@@ -92,6 +108,7 @@ padding:9px 20px;border-radius:999px;font-size:14px;transition:.3s;pointer-event
 #cap svg{width:min(70vw,300px);height:auto;overflow:visible}
 #cap path{stroke-width:3}
 #captxt{margin:0;font:400 clamp(52px,16vw,96px)/1.1 "Long Cang",cursive;color:var(--rose);letter-spacing:.06em;overflow-wrap:anywhere;opacity:0;filter:blur(10px);transition:opacity 1s .5s,filter 1s .5s}
+:lang(ru) #captxt,:lang(en) #captxt{font-family:"Marck Script",cursive;letter-spacing:0;font-size:clamp(44px,13vw,80px)}
 #capsub{margin:0;font-size:15px;font-weight:300;color:var(--mute);opacity:0;transition:opacity 1s .9s}
 #cap.show #captxt{opacity:1;filter:none}#cap.show #capsub{opacity:1}
 #capclose{margin-top:14px;font-size:13px;font-weight:300;color:var(--mute)}
@@ -102,37 +119,45 @@ padding:9px 20px;border-radius:999px;font-size:14px;transition:.3s;pointer-event
 <div class="glow" aria-hidden="true"></div>
 <div class="paper" aria-hidden="true"></div>
 
-<!-- 配对页：第一次打开 -->
+<nav class="langs" id="langs" aria-label="Language">
+  <button data-l="zh" aria-pressed="true">中文</button>
+  <button data-l="ru" aria-pressed="false">Русский</button>
+  <button data-l="en" aria-pressed="false">English</button>
+</nav>
+
+<!-- 配对页 -->
 <main id="setup" hidden>
-  <h1>想你</h1>
-  <p class="tap" style="margin:0">先给你们俩建一条只属于你们的线</p>
+  <h1 data-i="setupTitle"></h1>
+  <p class="tap" style="margin:0" data-i="setupSub"></p>
   <section class="card" id="mk">
-    <h2>第一步 · 建立连接</h2>
-    <p>名字会显示在对方的锁屏通知上，比如「小鱼 在想你」。可以不填。</p>
-    <div class="row" style="margin-bottom:10px"><input id="myname" maxlength="12" placeholder="我的昵称（可不填）" aria-label="我的昵称"></div>
-    <div class="row"><input id="taname" maxlength="12" placeholder="Ta 的昵称（可不填）" aria-label="Ta 的昵称"></div>
-    <p style="margin-top:12px"><button class="btn fill" id="create" style="width:100%">生成我们的专属链接</button></p>
+    <h2 data-i="step1"></h2>
+    <p data-i="step1p"></p>
+    <div class="row" style="margin-bottom:10px"><input id="myname" maxlength="12" data-ph="myname"></div>
+    <div class="row" style="margin-bottom:10px"><input id="taname" maxlength="12" data-ph="taname"></div>
+    <label class="lbl" for="talang" data-i="talang"></label>
+    <div class="row"><select id="talang"><option value="zh">中文</option><option value="ru">Русский</option><option value="en">English</option></select></div>
+    <p style="margin-top:14px"><button class="btn fill" id="create" style="width:100%" data-i="create"></button></p>
   </section>
   <section class="card" id="links" hidden>
-    <h2>第二步 · 各自保存</h2>
-    <p><b>发给 Ta 的链接</b>（用微信发给 Ta，让 Ta 用手机浏览器打开）：</p>
+    <h2 data-i="step2"></h2>
+    <p><b data-i="linkTaLbl"></b></p>
     <div class="linkbox" id="linkTa"></div>
-    <p><button class="btn" id="copyTa">复制给 Ta 的链接</button></p>
-    <p style="margin-top:14px"><b>你自己的链接</b>（直接点下面进入）：</p>
+    <p><button class="btn" id="copyTa" data-i="copyTa"></button></p>
+    <p style="margin-top:14px"><b data-i="linkMeLbl"></b></p>
     <div class="linkbox" id="linkMe"></div>
-    <p><a class="btn fill" id="goMe" href="#">进入我的页面</a></p>
-    <p style="font-size:12px;color:var(--mute)">这两条链接就是你们的钥匙，别发到群里。</p>
+    <p><a class="btn fill" id="goMe" href="#" data-i="goMe"></a></p>
+    <p style="font-size:12px;color:var(--mute)" data-i="keys"></p>
   </section>
-  <div class="row" style="justify-content:center"><button class="btn" id="joinBtn" style="border-color:transparent;color:var(--mute)">我已经有链接了</button></div>
-  <div class="row" id="joinRow" hidden><input id="joinUrl" placeholder="粘贴 Ta 发来的链接" aria-label="粘贴链接"><button class="btn" id="joinGo">进入</button></div>
+  <div class="row" style="justify-content:center"><button class="btn ghost" id="joinBtn" data-i="haveLink"></button></div>
+  <div class="row" id="joinRow" hidden><input id="joinUrl" data-ph="joinPh"><button class="btn" id="joinGo" data-i="joinGo"></button></div>
 </main>
 
 <!-- 主页面 -->
 <main id="app" hidden>
-  <h1 id="title">想你了</h1>
-  <p class="status"><i class="dot" id="dot"></i><span id="status">正在连接…</span></p>
+  <h1 data-i="title"></h1>
+  <p class="status"><i class="dot" id="dot"></i><span id="status"></span></p>
 
-  <button id="heart" aria-label="把想念送过去">
+  <button id="heart">
     <svg viewBox="0 0 300 240" aria-hidden="true">
       <defs>
         <filter id="air" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9"/></filter>
@@ -146,42 +171,45 @@ padding:9px 20px;border-radius:999px;font-size:14px;transition:.3s;pointer-event
       </g>
       <path class="line" id="line" d="M-6 214C40 204 92 222 132 210C140 207 146 204 150 200C108 172 50 134 54 84C58 46 104 36 131 60C141 69 147 80 150 93C153 80 159 69 169 60C196 36 242 46 246 84C250 134 192 172 150 200C160 210 200 218 232 210C256 204 280 210 306 206"/>
     </svg>
-    <span class="word" id="hlabel">想你</span>
+    <span class="word" id="hlabel"></span>
   </button>
-  <p class="tap" id="taptxt">轻触这颗心，Ta 的手机就会亮起来</p>
+  <p class="tap" data-i="tap"></p>
 
-  <div class="chips" id="chips" role="group" aria-label="选择要说的话"></div>
+  <div class="chips" id="chips" role="group"></div>
   <form class="row" id="f" autocomplete="off">
-    <input id="custom" maxlength="30" placeholder="写一句自己的话…" aria-label="自定义一句话">
-    <button class="btn">送出</button>
+    <input id="custom" maxlength="40" data-ph="customPh">
+    <button class="btn" data-i="send"></button>
   </form>
 
   <section class="card" id="guide">
-    <h2>让锁屏也能收到 <small>只需设置一次</small></h2>
+    <h2><span data-i="guideTitle"></span> <small data-i="guideSmall"></small></h2>
     <ol class="steps">
-      <li><b>安装 ntfy 应用</b>（免费）
-        <div class="acts"><a class="btn" href="https://apps.apple.com/app/ntfy/id1625396347" target="_blank" rel="noopener">iPhone 下载</a><a class="btn" href="https://play.google.com/store/apps/details?id=io.heckel.ntfy" target="_blank" rel="noopener">安卓 Google Play</a><a class="btn" href="https://f-droid.org/packages/io.heckel.ntfy/" target="_blank" rel="noopener">安卓 F-Droid</a></div></li>
-      <li><b>在 ntfy 里订阅你的频道</b>：打开 ntfy → 右下角「+」→ 频道名填 <code id="mytopic"></code>（服务器保持默认 ntfy.sh）
-        <div class="acts"><button class="btn" id="copyTopic">复制频道名</button></div></li>
-      <li><b>允许 ntfy 发通知</b>。安卓手机还要在系统设置里允许 ntfy 后台运行、关闭省电限制，否则可能收得慢。</li>
-      <li><b>把这个页面加到桌面</b>：iPhone 用 Safari → 分享 → 添加到主屏幕；安卓用 Chrome → 菜单 → 添加到主屏幕。</li>
+      <li><span data-h="g1"></span>
+        <div class="acts"><a class="btn" href="https://apps.apple.com/app/ntfy/id1625396347" target="_blank" rel="noopener">iPhone · App Store</a><a class="btn" href="https://play.google.com/store/apps/details?id=io.heckel.ntfy" target="_blank" rel="noopener">Android · Google Play</a><a class="btn" href="https://f-droid.org/packages/io.heckel.ntfy/" target="_blank" rel="noopener">Android · F-Droid</a></div></li>
+      <li><span data-h="g2"></span> <code id="mytopic"></code>
+        <div class="acts"><button class="btn" id="copyTopic" data-i="copyTopic"></button></div></li>
+      <li><span data-h="g3"></span></li>
+      <li><span data-h="g4"></span></li>
     </ol>
-    <p style="margin:12px 0 0;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="testMe">给自己发一条试试</button><button class="btn" id="hideGuide" style="border-color:transparent;color:var(--mute)">都设好了，收起</button></p>
+    <p style="margin:12px 0 0;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="testMe" data-i="testMe"></button><button class="btn ghost" id="hideGuide" data-i="hideGuide"></button></p>
+    <div id="diag" aria-live="polite"></div>
   </section>
 
   <section class="card">
-    <h2>最近的心意 <small id="count"></small></h2>
+    <h2><span data-i="logTitle"></span> <small id="count"></small></h2>
     <ul id="log"></ul>
-    <p class="empty" id="empty">还没有记录，先轻触上面的心吧。</p>
+    <p class="empty" id="empty" data-i="empty"></p>
   </section>
 
   <details class="card">
-    <summary>设置</summary>
-    <p>我的昵称（显示在 Ta 的通知上）</p>
-    <div class="row" style="margin-bottom:10px"><input id="setName" maxlength="12" placeholder="可不填"><button class="btn" id="saveName">保存</button></div>
-    <p>我的频道 <code id="mytopic2"></code>　发往 <code id="totopic"></code></p>
-    <p><button class="btn" id="showGuide">重新查看锁屏设置步骤</button></p>
-    <p><button class="btn" id="reset" style="border-color:transparent;color:var(--mute)">退出并重新配对</button></p>
+    <summary data-i="settings"></summary>
+    <span class="lbl" data-i="nameLbl"></span>
+    <div class="row" style="margin-bottom:10px"><input id="setName" maxlength="12" data-ph="optional"><button class="btn" id="saveName" data-i="save"></button></div>
+    <label class="lbl" for="setTl" data-i="talang"></label>
+    <div class="row" style="margin-bottom:12px"><select id="setTl"><option value="zh">中文</option><option value="ru">Русский</option><option value="en">English</option></select></div>
+    <p><span data-i="topicsLbl"></span> <code id="mytopic2"></code> → <code id="totopic"></code></p>
+    <p><button class="btn" id="showGuide" data-i="showGuide"></button></p>
+    <p><button class="btn ghost" id="reset" data-i="reset"></button></p>
     <div class="sig">Love u</div>
   </details>
 </main>
@@ -192,7 +220,7 @@ padding:9px 20px;border-radius:999px;font-size:14px;transition:.3s;pointer-event
     <svg viewBox="0 0 300 120" aria-hidden="true"><path class="line" id="capline" d="M-10 96C50 84 100 104 140 92C146 90 148 88 150 86C126 70 98 52 100 30C102 12 126 8 140 20C145 25 148 30 150 36C152 30 155 25 160 20C174 8 198 12 200 30C202 52 174 70 150 86C160 96 210 104 250 94C276 88 296 94 312 90"/></svg>
     <p id="captxt"></p>
     <p id="capsub"></p>
-    <span id="capclose">轻触任意处收起</span>
+    <span id="capclose" data-i="capClose"></span>
   </div>
 </div>
 <div id="toast" role="status"></div>
@@ -200,81 +228,169 @@ padding:9px 20px;border-radius:999px;font-size:14px;transition:.3s;pointer-event
 <script>
 {
 const SERVER='https://ntfy.sh';
-const PRESETS=['想你','爱你','抱抱','亲亲','晚安','早安','在干嘛','好想见你'];
+const KEYS=['miss','love','hug','kiss','night','morning','doing','see'];
+const T={
+zh:{setupTitle:'想你',setupSub:'先给你们俩建一条只属于你们的线',step1:'第一步 · 建立连接',step1p:'名字会显示在对方的锁屏通知上，可以不填。',
+ myname:'我的昵称（可不填）',taname:'Ta 的昵称（可不填）',talang:'Ta 用的语言（Ta 的通知会用这个语言）',create:'生成我们的专属链接',step2:'第二步 · 各自保存',
+ linkTaLbl:'发给 Ta 的链接（让 Ta 用 Safari 或 Chrome 打开，不要在微信里打开）：',copyTa:'复制给 Ta 的链接',linkMeLbl:'你自己的链接：',goMe:'进入我的页面',
+ keys:'这两条链接就是你们的钥匙，别发到群里。',haveLink:'我已经有链接了',joinPh:'粘贴收到的链接',joinGo:'进入',badLink:'这个链接不对，再检查一下',
+ shareMsg:'点开这个，我们的想你按钮 💗',title:'想你了',connecting:'正在连接…',connected:'已连接 · 随时可以想念',reconnect:'网络断开，正在重连…',
+ tap:'轻触这颗心，Ta 的手机就会亮起来',heartAria:'把想念送过去',customPh:'写一句自己的话…',send:'送出',
+ guideTitle:'让锁屏也能收到',guideSmall:'只需设置一次',
+ g1:'<b>安装 ntfy 应用</b>（免费）',g2:'<b>在 ntfy 里订阅你的频道</b>：打开 ntfy → 「+」→ 频道名一字不差地填（服务器保持默认 ntfy.sh）：',
+ g3:'<b>允许 ntfy 发通知</b>。安卓手机还要允许 ntfy 后台运行、关闭省电限制。',g4:'<b>把这个页面加到桌面</b>：iPhone 用 Safari → 分享 → 添加到主屏幕；安卓用 Chrome → 菜单 → 添加到主屏幕。',
+ copyTopic:'复制频道名',testMe:'给自己发一条试试',hideGuide:'都设好了，收起',logTitle:'最近的心意',empty:'还没有记录，先轻触上面的心吧。',
+ settings:'设置',nameLbl:'我的昵称（显示在 Ta 的通知上）',optional:'可不填',save:'保存',topicsLbl:'我的频道 → 发往',showGuide:'重新查看锁屏设置步骤',
+ reset:'退出并重新配对',resetSure:'再点一次确认（会清空本机记录）',capClose:'轻触任意处收起',
+ copied:'已复制',copyFail:'复制失败，请长按手动复制',sent:'已经送到 Ta 的手机了',sendFail:'没送出去，检查一下网络再试',saved:'已保存',
+ me:'我',ta:'Ta',who:'Ta',notif:w=>`💗 ${w} 在想你`,justSub:w=>`${w} 刚刚在想你`,missedSub:(w,n)=>`你不在的时候，${w} 来过 ${n} 次`,multi:n=>`想你 ×${n}`,
+ today:n=>`今天 Ta 想了你 ${n} 次`,now:'刚刚',min:n=>`${n} 分钟前`,todayAt:t=>`今天 ${t}`,date:(m,d,t)=>`${m}月${d}日 ${t}`,
+ testTitle:'💗 测试通知',testBody:'锁屏上能看到这条，就说明设置好了',
+ d1:'手机能连上推送服务器',d1x:'手机连不上 ntfy.sh 服务器，可能是网络问题。换 Wi-Fi 或 4G/5G 再试。',d2:'服务器已收到测试消息',
+ d3:'本页面也收到了，频道是通的',d3w:'正在确认本页面能否收到…',d3x:'本页面没收到，网络可能不稳定',
+ dTip:t=>`如果手机现在<b>没有弹出通知</b>，问题在 ntfy 应用里：<br>① 打开 ntfy，看列表里有没有频道 <code>${t}</code>，必须一字不差（全小写）；<br>② 打开 ntfy 看看这条测试有没有出现在频道里：有但没弹窗 → 去手机「设置 → 通知 → ntfy」打开允许通知；<br>③ 频道里也没有 → 订阅时服务器要选默认的 ntfy.sh，删掉频道重新订阅；<br>④ iPhone 的 ntfy 在前台时不弹横幅，先回到桌面再测。`},
+ru:{setupTitle:'Скучаю',setupSub:'Сначала протянем ниточку только для вас двоих',step1:'Шаг 1 · Связь',step1p:'Имя появится в уведомлении у партнёра. Можно оставить пустым.',
+ myname:'Моё имя (необязательно)',taname:'Имя партнёра (необязательно)',talang:'Язык партнёра (на нём придут уведомления)',create:'Создать наши ссылки',step2:'Шаг 2 · Сохраните',
+ linkTaLbl:'Ссылка для партнёра (открыть в Safari или Chrome):',copyTa:'Скопировать ссылку для партнёра',linkMeLbl:'Ваша ссылка:',goMe:'Открыть мою страницу',
+ keys:'Эти ссылки — ваши ключи, не публикуйте их.',haveLink:'У меня уже есть ссылка',joinPh:'Вставьте полученную ссылку',joinGo:'Войти',badLink:'Ссылка неверная, проверьте ещё раз',
+ shareMsg:'Открой — это наша кнопка «скучаю» 💗',title:'Скучаю',connecting:'Подключение…',connected:'На связи · можно скучать',reconnect:'Нет сети, переподключаюсь…',
+ tap:'Коснись сердца — и телефон партнёра засветится',heartAria:'Отправить',customPh:'Напиши что-то своё…',send:'Отправить',
+ guideTitle:'Уведомления на экране блокировки',guideSmall:'настраивается один раз',
+ g1:'<b>Установите приложение ntfy</b> (бесплатно)',g2:'<b>Подпишитесь на свой канал в ntfy</b>: откройте ntfy → «+» → введите название канала точно так же (сервер по умолчанию ntfy.sh):',
+ g3:'<b>Разрешите ntfy уведомления</b>. На Android также разрешите работу в фоне и отключите экономию батареи.',g4:'<b>Добавьте страницу на главный экран</b>: iPhone — Safari → Поделиться → На экран «Домой»; Android — Chrome → меню → Добавить на главный экран.',
+ copyTopic:'Скопировать канал',testMe:'Отправить себе тест',hideGuide:'Всё готово, свернуть',logTitle:'Последние нежности',empty:'Пока пусто — коснись сердца выше.',
+ settings:'Настройки',nameLbl:'Моё имя (в уведомлении партнёра)',optional:'необязательно',save:'Сохранить',topicsLbl:'Мой канал → отправка в',showGuide:'Снова показать шаги настройки',
+ reset:'Выйти и создать заново',resetSure:'Нажмите ещё раз (история на этом устройстве удалится)',capClose:'Коснись, чтобы закрыть',
+ copied:'Скопировано',copyFail:'Не удалось скопировать — выделите вручную',sent:'Доставлено на телефон партнёра',sendFail:'Не отправилось, проверьте сеть',saved:'Сохранено',
+ me:'Я',ta:'♡',who:'Твой человек',notif:w=>`💗 ${w} скучает по тебе`,justSub:w=>`${w} только что подумал(а) о тебе`,missedSub:(w,n)=>`Пока тебя не было, ${w} заходил(а) ${n} раз(а)`,multi:n=>`Скучаю ×${n}`,
+ today:n=>`Сегодня о тебе думали ${n} раз(а)`,now:'только что',min:n=>`${n} мин назад`,todayAt:t=>`сегодня ${t}`,date:(m,d,t)=>`${d}.${String(m).padStart(2,'0')} ${t}`,
+ testTitle:'💗 Тестовое уведомление',testBody:'Если видно на экране блокировки — всё настроено',
+ d1:'Телефон подключается к серверу',d1x:'Телефон не может связаться с ntfy.sh. Попробуйте другой Wi-Fi или мобильную сеть.',d2:'Сервер получил тестовое сообщение',
+ d3:'Эта страница тоже получила его — канал работает',d3w:'Проверяю, дошло ли до страницы…',d3x:'Страница не получила сообщение — сеть нестабильна',
+ dTip:t=>`Если уведомление <b>не появилось</b>, дело в приложении ntfy:<br>① в ntfy должен быть канал <code>${t}</code> — точно так же, маленькими буквами;<br>② откройте канал: тест там есть, но не всплыл → включите уведомления для ntfy в настройках телефона;<br>③ теста нет → при подписке нужен сервер по умолчанию ntfy.sh, удалите канал и подпишитесь заново;<br>④ на iPhone баннер не показывается, пока ntfy открыт — выйдите на главный экран и повторите.`},
+en:{setupTitle:'Miss you',setupSub:'First, let’s tie a thread just for the two of you',step1:'Step 1 · Connect',step1p:'Your name appears on their lock-screen notification. Optional.',
+ myname:'My name (optional)',taname:'Their name (optional)',talang:'Their language (their notifications use it)',create:'Create our links',step2:'Step 2 · Save them',
+ linkTaLbl:'Link for them (open in Safari or Chrome):',copyTa:'Copy their link',linkMeLbl:'Your link:',goMe:'Open my page',
+ keys:'These links are your keys — don’t post them publicly.',haveLink:'I already have a link',joinPh:'Paste the link you got',joinGo:'Go',badLink:'That link doesn’t look right',
+ shareMsg:'Open this — our miss-you button 💗',title:'Miss you',connecting:'Connecting…',connected:'Connected · miss away',reconnect:'Offline, reconnecting…',
+ tap:'Tap the heart and their phone lights up',heartAria:'Send',customPh:'Write your own…',send:'Send',
+ guideTitle:'Get it on the lock screen',guideSmall:'one-time setup',
+ g1:'<b>Install the ntfy app</b> (free)',g2:'<b>Subscribe to your channel in ntfy</b>: open ntfy → “+” → enter the channel name exactly (keep the default server ntfy.sh):',
+ g3:'<b>Allow ntfy notifications</b>. On Android also allow background activity and turn off battery saving for it.',g4:'<b>Add this page to your home screen</b>: iPhone — Safari → Share → Add to Home Screen; Android — Chrome → menu → Add to Home screen.',
+ copyTopic:'Copy channel name',testMe:'Send myself a test',hideGuide:'All set, hide this',logTitle:'Recent love notes',empty:'Nothing yet — tap the heart above.',
+ settings:'Settings',nameLbl:'My name (shown on their notification)',optional:'optional',save:'Save',topicsLbl:'My channel → sends to',showGuide:'Show setup steps again',
+ reset:'Sign out and pair again',resetSure:'Tap again to confirm (clears history on this device)',capClose:'Tap anywhere to close',
+ copied:'Copied',copyFail:'Couldn’t copy — select it manually',sent:'Delivered to their phone',sendFail:'Didn’t send — check your connection',saved:'Saved',
+ me:'Me',ta:'♡',who:'Someone special',notif:w=>`💗 ${w} is thinking of you`,justSub:w=>`${w} is thinking of you right now`,missedSub:(w,n)=>`While you were away, ${w} stopped by ${n} times`,multi:n=>`Miss you ×${n}`,
+ today:n=>`Thought of you ${n} times today`,now:'just now',min:n=>`${n} min ago`,todayAt:t=>`today ${t}`,date:(m,d,t)=>`${m}/${d} ${t}`,
+ testTitle:'💗 Test notification',testBody:'If you see this on the lock screen, you’re all set',
+ d1:'Phone can reach the push server',d1x:'Can’t reach ntfy.sh. Try another Wi-Fi or mobile data.',d2:'Server received the test',
+ d3:'This page received it too — the channel works',d3w:'Checking whether this page got it…',d3x:'This page didn’t get it — unstable connection',
+ dTip:t=>`If <b>no notification popped up</b>, the issue is in the ntfy app:<br>① ntfy must list the channel <code>${t}</code>, exactly, all lowercase;<br>② open it — the test is there but didn’t pop up → enable notifications for ntfy in phone settings;<br>③ the test isn’t there → the subscription must use the default server ntfy.sh; delete and resubscribe;<br>④ iPhone shows no banner while ntfy is open — go to the home screen and test again.`}
+};
+const P={zh:['想你','爱你','抱抱','亲亲','晚安','早安','在干嘛','好想见你'],
+ ru:['Скучаю','Люблю','Обнимаю','Целую','Спокойной ночи','Доброе утро','Что делаешь?','Хочу к тебе'],
+ en:['Miss you','Love you','Hug','Kiss','Good night','Good morning','What are you up to?','Want to see you']};
 const $=id=>document.getElementById(id);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2200)}
-async function copy(t){try{await navigator.clipboard.writeText(t);toast('已复制')}catch(e){toast('复制失败，请长按手动复制')}}
+const okL=l=>T[l]?l:null;
 const base=location.origin+location.pathname;
 
-/* ---------- 配置：链接 ?k=频道码&m=1或2&n=我的昵称 ---------- */
+/* ---------- 配置：?k=频道码&m=1|2&n=我&t=Ta&l=我的语言&tl=Ta的语言 ---------- */
 const qs=new URLSearchParams(location.search);
 let cfg=null;
 if(/^[a-z0-9]{8,32}$/.test(qs.get('k')||'')&&/^[12]$/.test(qs.get('m')||'')){
-  cfg={k:qs.get('k'),m:qs.get('m'),n:(qs.get('n')||'').slice(0,12)};
-  const old=JSON.parse(store.get('love.cfg')||'null');
-  if(old&&old.k===cfg.k&&old.m===cfg.m&&old.n&&!qs.get('n'))cfg.n=old.n;
+  let old=null;try{old=JSON.parse(store.get('love.cfg')||'null')}catch(e){}
+  const same=old&&old.k===qs.get('k')&&old.m===qs.get('m');
+  cfg={k:qs.get('k'),m:qs.get('m'),n:(qs.get('n')??(same?old.n:'')??'').slice(0,12),t:(qs.get('t')??(same?old.t:'')??'').slice(0,12),
+    l:okL(qs.get('l'))||(same&&old.l)||'zh',tl:okL(qs.get('tl'))||(same&&old.tl)||'zh'};
+  if(same&&old.l)cfg.l=old.l; // 用户之后切换过的界面语言优先
   store.set('love.cfg',JSON.stringify(cfg));
 }else{try{cfg=JSON.parse(store.get('love.cfg')||'null')}catch(e){cfg=null}}
-const link=(k,m,n)=>base+'?k='+k+'&m='+m+(n?'&n='+encodeURIComponent(n):'');
+let L=(cfg&&cfg.l)||okL(store.get('love.lang'))||(/^ru/i.test(navigator.language)?'ru':/^zh/i.test(navigator.language)?'zh':'en');
+const tr=k=>T[L][k];
+const link=(k,m,n,t,l,tl)=>{const u=new URLSearchParams({k,m});if(n)u.set('n',n);if(t)u.set('t',t);u.set('l',l);u.set('tl',tl);return base+'?'+u.toString()};
+
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2400)}
+async function copy(t){try{await navigator.clipboard.writeText(t);toast(tr('copied'))}catch(e){toast(tr('copyFail'))}}
+
+const hooks=[];
+function applyLang(){
+  document.documentElement.lang=L;
+  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=tr(e.dataset.i));
+  document.querySelectorAll('[data-h]').forEach(e=>e.innerHTML=tr(e.dataset.h));
+  document.querySelectorAll('[data-ph]').forEach(e=>{e.placeholder=tr(e.dataset.ph);e.setAttribute('aria-label',tr(e.dataset.ph))});
+  document.querySelectorAll('#langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
+  hooks.forEach(f=>f());
+}
+$('langs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;L=b.dataset.l;store.set('love.lang',L);
+  if(cfg){cfg.l=L;store.set('love.cfg',JSON.stringify(cfg));try{history.replaceState(null,'',link(cfg.k,cfg.m,cfg.n,cfg.t,cfg.l,cfg.tl))}catch(x){}}
+  applyLang()});
 
 if(!cfg){ // ---------- 配对 ----------
   $('setup').hidden=false;
+  $('talang').value=L;
   $('create').addEventListener('click',()=>{
     const a=new Uint8Array(12);crypto.getRandomValues(a);
     const k=Array.from(a,b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');
-    const me=$('myname').value.trim(),ta=$('taname').value.trim();
-    const lm=link(k,1,me),lt=link(k,2,ta);
+    const me=$('myname').value.trim(),ta=$('taname').value.trim(),tl=$('talang').value;
+    const lm=link(k,1,me,ta,L,tl),lt=link(k,2,ta,me,tl,L);
     $('linkMe').textContent=lm;$('linkTa').textContent=lt;$('goMe').href=lm;
     $('links').hidden=false;$('mk').hidden=true;
-    $('copyTa').onclick=()=>copy('点开这个，我们的想你按钮 💗 '+lt);
+    $('copyTa').onclick=()=>copy(T[tl].shareMsg+' '+lt);
   });
   $('joinBtn').addEventListener('click',()=>{$('joinRow').hidden=false;$('joinUrl').focus()});
-  $('joinGo').addEventListener('click',()=>{const m=$('joinUrl').value.match(/\?k=[a-z0-9]+&m=[12][^\s]*/);if(m)location.href=base+m[0];else toast('这个链接不对，再检查一下')});
+  $('joinGo').addEventListener('click',()=>{const m=$('joinUrl').value.match(/\?k=[a-z0-9]+&m=[12][^\s]*/);if(m)location.href=base+m[0];else toast(tr('badLink'))});
+  applyLang();
 }else startApp();
 
 function startApp(){
 const mine='xn'+cfg.k+cfg.m, to='xn'+cfg.k+(cfg.m==='1'?'2':'1');
 $('app').hidden=false;
-$('mytopic').textContent=mine;$('mytopic2').textContent=mine;$('totopic').textContent=to;$('setName').value=cfg.n||'';
+$('mytopic').textContent=mine;$('mytopic2').textContent=mine;$('totopic').textContent=to;$('setName').value=cfg.n||'';$('setTl').value=cfg.tl;
+const save=()=>{store.set('love.cfg',JSON.stringify(cfg));try{history.replaceState(null,'',link(cfg.k,cfg.m,cfg.n,cfg.t,cfg.l,cfg.tl))}catch(x){}};
 $('copyTopic').onclick=()=>copy(mine);
 if(store.get('love.guideDone'))$('guide').hidden=true;
 $('hideGuide').onclick=()=>{$('guide').hidden=true;store.set('love.guideDone','1')};
 $('showGuide').onclick=()=>{$('guide').hidden=false;$('guide').scrollIntoView({behavior:'smooth'})};
-$('saveName').onclick=()=>{cfg.n=$('setName').value.trim().slice(0,12);store.set('love.cfg',JSON.stringify(cfg));history.replaceState(null,'',link(cfg.k,cfg.m,cfg.n));toast('已保存')};
-$('reset').onclick=()=>{if($('reset').dataset.sure){store.del('love.cfg');store.del('love.log');store.del('love.last');location.href=base}else{$('reset').dataset.sure=1;$('reset').textContent='再点一次确认退出（会清空本机记录）'}};
+$('saveName').onclick=()=>{cfg.n=$('setName').value.trim().slice(0,12);save();toast(tr('saved'))};
+$('setTl').onchange=()=>{cfg.tl=$('setTl').value;save();toast(tr('saved'))};
+$('reset').onclick=()=>{if($('reset').dataset.sure){store.del('love.cfg');store.del('love.log');store.del('love.last');location.href=base}else{$('reset').dataset.sure=1;$('reset').textContent=tr('resetSure')}};
 
-let msg=PRESETS[0];
-function setStatus(t,on){$('status').textContent=t;$('dot').classList.toggle('on',!!on)}
+let sel=0,conn='connecting';
+const partner=()=>cfg.t||tr('who');
+function setStatus(s){conn=s;$('status').textContent=tr(s);$('dot').classList.toggle('on',s==='connected')}
 
-/* 红线绘制 */
 function drawLine(path,dur){
-  const L=path.getTotalLength();path.style.transition='none';
-  path.style.strokeDasharray=L+' '+(L+10);path.style.strokeDashoffset=reduce?0:L;path.getBoundingClientRect();
+  const Ln=path.getTotalLength();path.style.transition='none';
+  path.style.strokeDasharray=Ln+' '+(Ln+10);path.style.strokeDashoffset=reduce?0:Ln;path.getBoundingClientRect();
   if(!reduce){path.style.transition=`stroke-dashoffset ${dur}ms cubic-bezier(.45,.05,.35,1)`;path.style.strokeDashoffset=0}
 }
 const line=$('line');drawLine(line,2600);
 
 function renderChips(){
-  $('chips').innerHTML=PRESETS.map(p=>`<button type="button" aria-pressed="${p===msg}" data-p="${esc(p)}">${esc(p)}</button>`).join('');
-  $('hlabel').textContent=msg.length>4?msg.slice(0,4)+'…':msg;
+  $('chips').innerHTML=P[L].map((p,i)=>`<button type="button" aria-pressed="${i===sel}" data-i2="${i}">${esc(p)}</button>`).join('');
+  const w=P[L][sel],max=L==='zh'?4:12;$('hlabel').textContent=w.length>max?w.slice(0,max)+'…':w;
+  $('heart').setAttribute('aria-label',tr('heartAria')+': '+w);
 }
-$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;msg=b.dataset.p;renderChips()});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sel=+b.dataset.i2;renderChips()});
 
-/* 本机记录 */
 let items=[];try{items=JSON.parse(store.get('love.log')||'[]')}catch(e){items=[]}
 const saveLog=()=>store.set('love.log',JSON.stringify(items.slice(0,100)));
-function ago(t){const s=(Date.now()-t)/1000;if(s<60)return'刚刚';if(s<3600)return Math.floor(s/60)+' 分钟前';
+function ago(t){const s=(Date.now()-t)/1000;if(s<60)return tr('now');if(s<3600)return tr('min')(Math.floor(s/60));
   const d=new Date(t),n=new Date(),hm=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');
-  if(d.toDateString()===n.toDateString())return'今天 '+hm;return(d.getMonth()+1)+'月'+d.getDate()+'日 '+hm}
+  if(d.toDateString()===n.toDateString())return tr('todayAt')(hm);return tr('date')(d.getMonth()+1,d.getDate(),hm)}
 function renderLog(){
   const list=items.slice(0,30);$('empty').style.display=list.length?'none':'';
-  $('log').innerHTML=list.map(m=>`<li class="${m.me?'me':''}"><span class="t"><b>${m.me?'我':'Ta'}</b>${esc(m.text)}</span><span class="w">${esc(ago(m.at))}</span></li>`).join('');
+  const pn=cfg.t||tr('ta');
+  $('log').innerHTML=list.map(m=>{const txt=m.key!=null&&P[L][m.key]?P[L][m.key]:m.text;
+    return `<li class="${m.me?'me':''}"><span class="t"><b>${esc(m.me?tr('me'):pn)}</b>${esc(txt)}</span><span class="w">${esc(ago(m.at))}</span></li>`}).join('');
   const today=items.filter(m=>!m.me&&new Date(m.at).toDateString()===new Date().toDateString()).length;
-  $('count').textContent=today?`今天 Ta 想了你 ${today} 次`:'';
+  $('count').textContent=today?tr('today')(today):'';
 }
+hooks.push(()=>{renderChips();renderLog();setStatus(conn)});
 
 /* 柔软的心 */
 const cv=$('sky'),ctx=cv.getContext('2d');let W=0,H=0;
@@ -344,51 +460,67 @@ function showCaption(text,sub){
 }
 $('cap').addEventListener('click',()=>$('cap').classList.remove('show'));
 
-/* 发送：ntfy JSON 发布（中文标题不会乱码） */
-async function publish(topic,text){
-  const who=cfg.n||'Ta';
-  const r=await fetch(SERVER,{method:'POST',body:JSON.stringify({
-    topic,title:`💗 ${who} 在想你`,message:text,tags:['love'],priority:4,click:link(cfg.k,cfg.m==='1'?'2':'1')
-  })});
-  if(!r.ok)throw new Error(r.status);
-}
+/* 发送：标题和预设话语用对方的语言 */
+async function post(body){const r=await fetch(SERVER,{method:'POST',body:JSON.stringify(body)});if(!r.ok)throw new Error(r.status);return r.json()}
 let busy=false;
-async function send(text){
-  text=String(text||'').trim().slice(0,30);if(!text||busy)return;
+async function send(key,custom){
+  const mineText=key!=null?P[L][key]:String(custom||'').trim().slice(0,40);
+  if(!mineText||busy)return;
   busy=true;setTimeout(()=>busy=false,1200);
   drawLine(line,900);const c=heartCenter();bloom(c.x,c.y,1.1);
-  try{await publish(to,text);items.unshift({text,at:Date.now(),me:1});saveLog();renderLog();toast('已经送到 Ta 的手机了')}
-  catch(e){toast('没送出去，检查一下网络再试')}
+  const TL=T[cfg.tl]?cfg.tl:'zh';
+  const theirText=key!=null?P[TL][key]:mineText;
+  try{
+    await post({topic:to,title:T[TL].notif(cfg.n||T[TL].who),message:theirText,tags:['love'],priority:4,click:link(cfg.k,cfg.m==='1'?'2':'1',cfg.t,cfg.n,cfg.tl,cfg.l)});
+    items.unshift({text:mineText,key,at:Date.now(),me:1});saveLog();renderLog();toast(tr('sent'));
+  }catch(e){toast(tr('sendFail'))}
 }
-$('heart').addEventListener('click',()=>send(msg));
-$('f').addEventListener('submit',e=>{e.preventDefault();const v=$('custom').value;if(v.trim()){send(v);$('custom').value=''}});
-$('testMe').onclick=async()=>{try{await fetch(SERVER,{method:'POST',body:JSON.stringify({topic:mine,title:'💗 测试成功',message:'锁屏能看到这条，就说明设置好了',tags:['love'],priority:4})});toast('已发送，看看手机通知')}catch(e){toast('发送失败，检查网络')}};
+$('heart').addEventListener('click',()=>send(sel));
+$('f').addEventListener('submit',e=>{e.preventDefault();const v=$('custom').value;if(v.trim()){send(null,v);$('custom').value=''}});
+
+/* 自测 + 诊断 */
+let testId=null,testGot=false;
+function diag(rows,tip){$('diag').innerHTML=rows.map(([s,t])=>`<div class="${s}"><i>${s==='ok'?'✓':s==='bad'?'✕':'…'}</i><span>${esc(t)}</span></div>`).join('')+(tip?`<div class="tipbox">${tip}</div>`:'')}
+$('testMe').onclick=async()=>{
+  testGot=false;testId=null;
+  diag([['wait',tr('d1')]]);
+  let r;
+  try{r=await post({topic:mine,title:tr('testTitle'),message:tr('testBody'),tags:['love','test'],priority:5})}
+  catch(e){diag([['bad',tr('d1x')]]);return}
+  testId=r.id;
+  const rows=()=>[['ok',tr('d1')],['ok',tr('d2')],testGot?['ok',tr('d3')]:['wait',tr('d3w')]];
+  diag(rows(),tr('dTip')(esc(mine)));
+  setTimeout(()=>{if(!testGot)diag([['ok',tr('d1')],['ok',tr('d2')],['bad',tr('d3x')]],tr('dTip')(esc(mine)))},8000);
+  diag.re=()=>diag(rows(),tr('dTip')(esc(mine)));
+};
 
 /* 页面开着时：实时收 + 补上没看到的（ntfy 保留约 12 小时） */
 let backlog=[],backT=null,openedAt=Date.now()/1000;
 function onMsg(d){
   if(!d||d.event!=='message'||typeof d.message!=='string')return;
-  if(items.some(x=>x.id===d.id))return;
-  if((d.title||'').includes('测试成功'))return;
   store.set('love.last',d.id);
-  const m={id:d.id,text:d.message.slice(0,30),at:(d.time||Date.now()/1000)*1000};
+  if(Array.isArray(d.tags)&&d.tags.includes('test')){if(d.id===testId||!testId){testGot=true;diag.re&&diag.re()}return}
+  if(items.some(x=>x.id===d.id))return;
+  const m={id:d.id,text:d.message.slice(0,40),at:(d.time||Date.now()/1000)*1000};
   items.unshift(m);items.sort((a,b)=>b.at-a.at);saveLog();renderLog();
+  const pn=partner();
   if(d.time<openedAt-3){backlog.push(m);clearTimeout(backT);backT=setTimeout(()=>{const n=backlog.length;
-    showCaption(n>1?`想你 ×${n}`:backlog[0].text,`你不在的时候，Ta 来过 ${n} 次`);backlog=[]},600)}
-  else showCaption(m.text,'Ta 刚刚在想你');
+    showCaption(n>1?tr('multi')(n):backlog[0].text,tr('missedSub')(pn,n));backlog=[]},600)}
+  else showCaption(m.text,tr('justSub')(pn));
 }
 let es=null;
 function connect(){
   try{es&&es.close()}catch(e){}
   const since=store.get('love.last')||'12h';
   es=new EventSource(`${SERVER}/${mine}/sse?since=${encodeURIComponent(since)}`);
-  es.onopen=()=>setStatus('已连接 · 随时可以想念',true);
+  es.onopen=()=>setStatus('connected');
   es.onmessage=e=>{try{onMsg(JSON.parse(e.data))}catch(x){}};
-  es.onerror=()=>setStatus('网络断开，正在重连…',false);
+  es.onerror=()=>setStatus('reconnect');
 }
+applyLang();
 connect();
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){openedAt=Date.now()/1000;renderLog();if(!es||es.readyState===2)connect()}});
-renderChips();renderLog();setInterval(renderLog,60000);
+setInterval(renderLog,60000);
 }
 }
 </script>
