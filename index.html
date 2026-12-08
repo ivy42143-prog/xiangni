@@ -233,16 +233,16 @@ const T={
 zh:{setupTitle:'想你',setupSub:'先给你们俩建一条只属于你们的线',step1:'第一步 · 建立连接',step1p:'名字会显示在对方的锁屏通知上，可以不填。',
  myname:'我的昵称（可不填）',taname:'Ta 的昵称（可不填）',talang:'Ta 用的语言（Ta 的通知会用这个语言）',create:'生成我们的专属链接',step2:'第二步 · 各自保存',
  linkTaLbl:'发给 Ta 的链接（让 Ta 用 Safari 或 Chrome 打开，不要在微信里打开）：',copyTa:'复制给 Ta 的链接',linkMeLbl:'你自己的链接：',goMe:'进入我的页面',
- keys:'这两条链接就是你们的钥匙，别发到群里。',haveLink:'我已经有链接了',joinPh:'粘贴收到的链接',joinGo:'进入',badLink:'这个链接不对，再检查一下',
+ keys:'这两条链接就是你们的钥匙，别发到群里。消息经过 ntfy.sh 公共服务，不作端到端加密。',haveLink:'我已经有链接了',joinPh:'粘贴收到的链接',joinGo:'进入',badLink:'这个链接不对，再检查一下',
  shareMsg:'点开这个，我们的想你按钮 💗',title:'想你了',connecting:'正在连接…',connected:'已连接 · 随时可以想念',reconnect:'网络断开，正在重连…',
- tap:'轻触这颗心，Ta 的手机就会亮起来',heartAria:'把想念送过去',customPh:'写一句自己的话…',send:'送出',
+ tap:'轻触这颗心，把想念送到 Ta 的手机',heartAria:'把想念送过去',customPh:'写一句自己的话…',send:'送出',
  guideTitle:'让锁屏也能收到',guideSmall:'只需设置一次',
  g1:'<b>安装 ntfy 应用</b>（免费）',g2:'<b>在 ntfy 里订阅你的频道</b>：打开 ntfy → 「+」→ 频道名一字不差地填（服务器保持默认 ntfy.sh）：',
- g3:'<b>允许 ntfy 发通知</b>。安卓手机还要允许 ntfy 后台运行、关闭省电限制。',g4:'<b>把这个页面加到桌面</b>：iPhone 用 Safari → 分享 → 添加到主屏幕；安卓用 Chrome → 菜单 → 添加到主屏幕。',
+ g3:'<b>允许 ntfy 发通知</b>，开启锁屏与横幅显示。安卓还需允许后台运行、关闭省电限制，可开启 ntfy 即时投递。设置好后，关闭本网页也能接收；实际提醒受网络、勿扰与系统设置影响。',g4:'<b>把这个页面加到桌面</b>：iPhone 用 Safari → 分享 → 添加到主屏幕；安卓用 Chrome → 菜单 → 添加到主屏幕。',
  copyTopic:'复制频道名',testMe:'给自己发一条试试',hideGuide:'都设好了，收起',logTitle:'最近的心意',empty:'还没有记录，先轻触上面的心吧。',
  settings:'设置',nameLbl:'我的昵称（显示在 Ta 的通知上）',optional:'可不填',save:'保存',topicsLbl:'我的频道 → 发往',showGuide:'重新查看锁屏设置步骤',
  reset:'退出并重新配对',resetSure:'再点一次确认（会清空本机记录）',capClose:'轻触任意处收起',
- copied:'已复制',copyFail:'复制失败，请长按手动复制',sent:'已经送到 Ta 的手机了',sendFail:'没送出去，检查一下网络再试',saved:'已保存',
+ copied:'已复制',copyFail:'复制失败，请长按手动复制',sent:'已提交推送，请以 Ta 手机收到为准',sendFail:'没送出去，检查一下网络再试',saved:'已保存',
  me:'我',ta:'Ta',who:'Ta',notif:w=>`💗 ${w} 在想你`,justSub:w=>`${w} 刚刚在想你`,missedSub:(w,n)=>`你不在的时候，${w} 来过 ${n} 次`,multi:n=>`想你 ×${n}`,
  today:n=>`今天 Ta 想了你 ${n} 次`,now:'刚刚',min:n=>`${n} 分钟前`,todayAt:t=>`今天 ${t}`,date:(m,d,t)=>`${m}月${d}日 ${t}`,
  testTitle:'💗 测试通知',testBody:'锁屏上能看到这条，就说明设置好了',
@@ -254,14 +254,14 @@ ru:{setupTitle:'Скучаю',setupSub:'Сначала протянем нито
  linkTaLbl:'Ссылка для партнёра (открыть в Safari или Chrome):',copyTa:'Скопировать ссылку для партнёра',linkMeLbl:'Ваша ссылка:',goMe:'Открыть мою страницу',
  keys:'Эти ссылки — ваши ключи, не публикуйте их.',haveLink:'У меня уже есть ссылка',joinPh:'Вставьте полученную ссылку',joinGo:'Войти',badLink:'Ссылка неверная, проверьте ещё раз',
  shareMsg:'Открой — это наша кнопка «скучаю» 💗',title:'Скучаю',connecting:'Подключение…',connected:'На связи · можно скучать',reconnect:'Нет сети, переподключаюсь…',
- tap:'Коснись сердца — и телефон партнёра засветится',heartAria:'Отправить',customPh:'Напиши что-то своё…',send:'Отправить',
+ tap:'Коснись сердца — отправь уведомление партнёру',heartAria:'Отправить',customPh:'Напиши что-то своё…',send:'Отправить',
  guideTitle:'Уведомления на экране блокировки',guideSmall:'настраивается один раз',
  g1:'<b>Установите приложение ntfy</b> (бесплатно)',g2:'<b>Подпишитесь на свой канал в ntfy</b>: откройте ntfy → «+» → введите название канала точно так же (сервер по умолчанию ntfy.sh):',
  g3:'<b>Разрешите ntfy уведомления</b>. На Android также разрешите работу в фоне и отключите экономию батареи.',g4:'<b>Добавьте страницу на главный экран</b>: iPhone — Safari → Поделиться → На экран «Домой»; Android — Chrome → меню → Добавить на главный экран.',
  copyTopic:'Скопировать канал',testMe:'Отправить себе тест',hideGuide:'Всё готово, свернуть',logTitle:'Последние нежности',empty:'Пока пусто — коснись сердца выше.',
  settings:'Настройки',nameLbl:'Моё имя (в уведомлении партнёра)',optional:'необязательно',save:'Сохранить',topicsLbl:'Мой канал → отправка в',showGuide:'Снова показать шаги настройки',
  reset:'Выйти и создать заново',resetSure:'Нажмите ещё раз (история на этом устройстве удалится)',capClose:'Коснись, чтобы закрыть',
- copied:'Скопировано',copyFail:'Не удалось скопировать — выделите вручную',sent:'Доставлено на телефон партнёра',sendFail:'Не отправилось, проверьте сеть',saved:'Сохранено',
+ copied:'Скопировано',copyFail:'Не удалось скопировать — выделите вручную',sent:'Отправлено в сервис уведомлений',sendFail:'Не отправилось, проверьте сеть',saved:'Сохранено',
  me:'Я',ta:'♡',who:'Твой человек',notif:w=>`💗 ${w} скучает по тебе`,justSub:w=>`${w} только что подумал(а) о тебе`,missedSub:(w,n)=>`Пока тебя не было, ${w} заходил(а) ${n} раз(а)`,multi:n=>`Скучаю ×${n}`,
  today:n=>`Сегодня о тебе думали ${n} раз(а)`,now:'только что',min:n=>`${n} мин назад`,todayAt:t=>`сегодня ${t}`,date:(m,d,t)=>`${d}.${String(m).padStart(2,'0')} ${t}`,
  testTitle:'💗 Тестовое уведомление',testBody:'Если видно на экране блокировки — всё настроено',
@@ -273,14 +273,14 @@ en:{setupTitle:'Miss you',setupSub:'First, let’s tie a thread just for the two
  linkTaLbl:'Link for them (open in Safari or Chrome):',copyTa:'Copy their link',linkMeLbl:'Your link:',goMe:'Open my page',
  keys:'These links are your keys — don’t post them publicly.',haveLink:'I already have a link',joinPh:'Paste the link you got',joinGo:'Go',badLink:'That link doesn’t look right',
  shareMsg:'Open this — our miss-you button 💗',title:'Miss you',connecting:'Connecting…',connected:'Connected · miss away',reconnect:'Offline, reconnecting…',
- tap:'Tap the heart and their phone lights up',heartAria:'Send',customPh:'Write your own…',send:'Send',
+ tap:'Tap the heart to send a thought to their phone',heartAria:'Send',customPh:'Write your own…',send:'Send',
  guideTitle:'Get it on the lock screen',guideSmall:'one-time setup',
  g1:'<b>Install the ntfy app</b> (free)',g2:'<b>Subscribe to your channel in ntfy</b>: open ntfy → “+” → enter the channel name exactly (keep the default server ntfy.sh):',
  g3:'<b>Allow ntfy notifications</b>. On Android also allow background activity and turn off battery saving for it.',g4:'<b>Add this page to your home screen</b>: iPhone — Safari → Share → Add to Home Screen; Android — Chrome → menu → Add to Home screen.',
  copyTopic:'Copy channel name',testMe:'Send myself a test',hideGuide:'All set, hide this',logTitle:'Recent love notes',empty:'Nothing yet — tap the heart above.',
  settings:'Settings',nameLbl:'My name (shown on their notification)',optional:'optional',save:'Save',topicsLbl:'My channel → sends to',showGuide:'Show setup steps again',
  reset:'Sign out and pair again',resetSure:'Tap again to confirm (clears history on this device)',capClose:'Tap anywhere to close',
- copied:'Copied',copyFail:'Couldn’t copy — select it manually',sent:'Delivered to their phone',sendFail:'Didn’t send — check your connection',saved:'Saved',
+ copied:'Copied',copyFail:'Couldn’t copy — select it manually',sent:'Push accepted; check their phone',sendFail:'Didn’t send — check your connection',saved:'Saved',
  me:'Me',ta:'♡',who:'Someone special',notif:w=>`💗 ${w} is thinking of you`,justSub:w=>`${w} is thinking of you right now`,missedSub:(w,n)=>`While you were away, ${w} stopped by ${n} times`,multi:n=>`Miss you ×${n}`,
  today:n=>`Thought of you ${n} times today`,now:'just now',min:n=>`${n} min ago`,todayAt:t=>`today ${t}`,date:(m,d,t)=>`${m}/${d} ${t}`,
  testTitle:'💗 Test notification',testBody:'If you see this on the lock screen, you’re all set',
@@ -461,19 +461,19 @@ function showCaption(text,sub){
 $('cap').addEventListener('click',()=>$('cap').classList.remove('show'));
 
 /* 发送：标题和预设话语用对方的语言 */
-async function post(body){const r=await fetch(SERVER,{method:'POST',body:JSON.stringify(body)});if(!r.ok)throw new Error(r.status);return r.json()}
+async function post(body){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);try{const r=await fetch(SERVER,{method:'POST',body:JSON.stringify(body),signal:controller.signal});if(!r.ok)throw new Error(r.status);const data=await r.json();if(!data.id)throw new Error('Push not confirmed');return data}finally{clearTimeout(timer)}}
 let busy=false;
 async function send(key,custom){
   const mineText=key!=null?P[L][key]:String(custom||'').trim().slice(0,40);
   if(!mineText||busy)return;
-  busy=true;setTimeout(()=>busy=false,1200);
+  busy=true;
   drawLine(line,900);const c=heartCenter();bloom(c.x,c.y,1.1);
   const TL=T[cfg.tl]?cfg.tl:'zh';
   const theirText=key!=null?P[TL][key]:mineText;
   try{
     await post({topic:to,title:T[TL].notif(cfg.n||T[TL].who),message:theirText,tags:['love'],priority:4,click:link(cfg.k,cfg.m==='1'?'2':'1',cfg.t,cfg.n,cfg.tl,cfg.l)});
     items.unshift({text:mineText,key,at:Date.now(),me:1});saveLog();renderLog();toast(tr('sent'));
-  }catch(e){toast(tr('sendFail'))}
+  }catch(e){toast(tr('sendFail'))}finally{setTimeout(()=>busy=false,1200)}
 }
 $('heart').addEventListener('click',()=>send(sel));
 $('f').addEventListener('submit',e=>{e.preventDefault();const v=$('custom').value;if(v.trim()){send(null,v);$('custom').value=''}});
