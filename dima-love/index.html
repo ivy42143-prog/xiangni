@@ -10,6 +10,7 @@
 @media(max-width:480px){.page{padding-top:24px}.title{margin-top:14px}.stage{width:calc(100% + 20px);margin:auto -10px}.caption{font-size:13px;letter-spacing:.04em}.subtitle{font-size:13px}.foot{margin-top:15px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .name{font-size:44px;letter-spacing:-1px}.name-note{font-size:9px;letter-spacing:1.7px}.intro{cursor:pointer}.opening{pointer-events:none}
 .interlude{position:fixed;inset:0;z-index:11;display:grid;place-items:center;padding:28px;background:var(--paper);overflow:hidden;transition:opacity .7s,visibility .7s}.interlude.hidden{opacity:0;visibility:hidden;pointer-events:none}.quote-text{margin:0;max-width:760px;width:100%;text-align:center;color:var(--rose);font:italic clamp(25px,5.5vw,44px)/1.7 Georgia,"Times New Roman",serif;letter-spacing:-.025em;opacity:0;text-wrap:pretty}.interlude .for-you{position:absolute;bottom:calc(45px + env(safe-area-inset-bottom));font:italic 14px Georgia,serif;color:#bc92a4}.love-letter{width:min(100%,590px);margin:6px auto 34px;padding:0 12px;opacity:0;transition:opacity 1.8s 1.8s}.heart-ready .love-letter{opacity:1}.love-letter p{font:italic clamp(18px,2.8vw,22px)/1.95 Georgia,"Times New Roman",serif;color:#995b73;text-wrap:pretty;margin:0 0 18px}.love-letter .signature{font:italic 17px Georgia,serif;color:#b88399;margin-top:24px}.page{padding-bottom:30px}@media(max-width:480px){.interlude{padding:25px}.quote-text{font-size:27px;line-height:1.65}.love-letter{padding:0 8px;margin-top:0}.love-letter p{font-size:18px;line-height:1.95}}@media(prefers-reduced-motion:reduce){.love-letter{transition:none}}
+.quote-text{position:relative;z-index:1;opacity:1}.quote-word{position:relative;display:inline-block;transform-origin:50% 85%;white-space:nowrap;will-change:transform,opacity}.quote-decor{position:absolute;inset:0;pointer-events:none;overflow:hidden}.quote-doodle{position:absolute;width:clamp(27px,6vw,52px);height:auto;color:#d384a1;pointer-events:none}.quote-doodle svg{display:block;width:100%;height:100%;overflow:visible}.quote-kiss{position:absolute;width:13px;height:13px;right:-7px;top:-13px;color:#d17b9a;pointer-events:none}.quote-kiss svg{width:100%;height:100%}.quote-doodle path{stroke-linecap:round;stroke-linejoin:round}.quote-text[data-style="toss"]{color:#bc3e61}.quote-text[data-style="float"]{color:#b15075}.quote-text[data-style="ink"]{color:#ab385e}.quote-text[data-style="ink"] .quote-word{font-style:italic}.quote-doodle,.quote-kiss{user-select:none}
 </style>
 </head>
 <body>
@@ -17,7 +18,7 @@
 <section class="intro" id="intro" aria-label="三种语言的我爱你">
  <span class="for">for Dima, with love.</span><h1 class="opening" id="opening" lang="zh">我爱你</h1><button class="skip" id="next" type="button">Tap to continue</button>
 </section>
-<section class="interlude hidden" id="interlude" aria-hidden="true" aria-label="A few words for Dima"><blockquote class="quote-text" id="quoteText" lang="en" aria-live="polite"></blockquote><span class="for-you">for you, always.</span></section>
+<section class="interlude hidden" id="interlude" aria-hidden="true" aria-label="A few words for Dima"><div class="quote-decor" id="quoteDecor" aria-hidden="true"></div><blockquote class="quote-text" id="quoteText" lang="en" aria-live="polite"></blockquote><span class="for-you">for you, always.</span></section>
 <main class="page">
  <span class="dedication">EVERY LANGUAGE. ONLY YOU.</span>
  <h2 class="title">每一种语言，都是爱你。</h2><p class="subtitle">all the words in the world, and they lead to you.</p>
@@ -61,16 +62,27 @@ const intro=document.querySelector('#intro'),stage=document.querySelector('#stag
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const quotes=["Without you, who cares about tomorrow?","Thank you for existing. I need you far more than I ever imagined.","If I had two hearts, I would fall in love with you twice. But I have only one, so I keep falling in love with you, over and over again."];
 const interlude=document.querySelector('#interlude'),quoteText=document.querySelector('#quoteText');
-const quoteDirections=[[-1,-.25],[1,-.45],[.45,1]];
+const quoteStyles=['toss','float','ink'];
 const quoteHold=text=>Math.max(4200,Math.min(18000,1800+text.trim().split(/\s+/).length*340));
-let generation=0,animations=[],started=false,step=0,phraseAnimation=null,quoteTimer=null,phase='opening';
-function clear(){clearTimeout(quoteTimer);quoteTimer=null;animations.forEach(a=>a.cancel());animations=[];phraseAnimation?.cancel();phraseAnimation=null}
+let generation=0,animations=[],started=false,step=0,phraseAnimation=null,quoteTimer=null,phase='opening',quoteAnimations=[];
+const heartDoodle='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 40C14 33 4 23 7 14C10 5 20 8 24 16C29 6 40 7 42 16C44 25 32 35 24 40Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 14Q15 9 19 13" fill="none" stroke="currentColor" stroke-width=".9"/></svg>';
+function clearQuote(){quoteAnimations.forEach(a=>a.cancel());quoteAnimations=[];document.querySelector('#quoteDecor').replaceChildren()}
+function clear(){clearTimeout(quoteTimer);quoteTimer=null;clearQuote();animations.forEach(a=>a.cancel());animations=[];phraseAnimation?.cancel();phraseAnimation=null}
+function decorateQuote(total){if(reduced)return;const decor=document.querySelector('#quoteDecor');const placements=[{left:'8%',top:'20%'},{right:'10%',top:'22%'},{left:'6%',bottom:'20%'},{right:'8%',bottom:'18%'}];placements.forEach((position,j)=>{const heart=document.createElement('span');heart.className='quote-doodle';heart.innerHTML=heartDoodle;Object.assign(heart.style,position);decor.append(heart);quoteAnimations.push(heart.animate([{opacity:0,transform:'translateY(25px) scale(.4) rotate(-20deg)',offset:0},{opacity:.65,transform:'translateY(0) scale(1) rotate('+(j%2?13:-13)+'deg)',offset:.2},{opacity:.45,transform:'translateY(-9px) scale(.93) rotate('+(j%2?-7:7)+'deg)',offset:.55},{opacity:.6,transform:'translateY(-3px) scale(1) rotate('+(j%2?6:-6)+'deg)',offset:.85},{opacity:0,transform:'translateY(-30px) scale(.75)',offset:1}],{duration:total,delay:j*80,fill:'both',easing:'ease-in-out'}))})}
 function showQuote(i,token){if(token!==generation||phase!=='quotes')return;if(i===quotes.length){formHeart(token);return}
- const text=quotes[i],hold=quoteHold(text),enter=reduced?0:1000,exit=reduced?0:800,total=enter+hold+exit;
- quoteText.textContent=text;interlude.dataset.quote=String(i);interlude.dataset.hold=String(hold);
- const [dx,dy]=quoteDirections[i],from='translate('+dx*innerWidth+'px,'+dy*innerHeight+'px) scale(.9)',to='translate(0,0) scale(1)',leave='translate('+(-dx*innerWidth*.25)+'px,'+(-dy*innerHeight*.25)+'px) scale(.97)';
- const frames=reduced?[{opacity:1},{opacity:1}]:[{opacity:0,transform:from,offset:0},{opacity:1,transform:to,offset:enter/total},{opacity:1,transform:to,offset:(enter+hold)/total},{opacity:0,transform:leave,offset:1}];
- animations.push(quoteText.animate(frames,{duration:total,easing:'linear',fill:'both'}));
+ clearQuote();quoteText.replaceChildren();quoteText.style.opacity='1';quoteText.setAttribute('aria-label',quotes[i]);
+ const text=quotes[i],hold=quoteHold(text),parts=text.split(/\s+/),stagger=reduced?0:[135,85,105][i],duration=reduced?0:[1000,1300,650][i],enter=reduced?0:(parts.length-1)*stagger+duration,exit=reduced?0:650,total=enter+hold+exit;
+ interlude.dataset.quote=String(i);interlude.dataset.hold=String(hold);interlude.dataset.enter=String(enter);quoteText.dataset.style=quoteStyles[i];
+ parts.forEach((word,j)=>{const span=document.createElement('span');span.className='quote-word';span.textContent=word;span.setAttribute('aria-hidden','true');quoteText.append(span);if(j<parts.length-1)quoteText.append(document.createTextNode(' '));
+  if(reduced)return;let frames;
+  if(i===0){const dx=(j%2?-1:1)*Math.min(innerWidth*.65,430),dy=(j%3-1)*160;frames=[{opacity:0,transform:'translate('+dx+'px,'+dy+'px) rotate('+(j%2?-38:32)+'deg) scale(.65)',offset:0},{opacity:1,transform:'translate(0,-10px) rotate('+(j%2?5:-5)+'deg) scale(1.08)',offset:.65},{opacity:1,transform:'translate(0,4px) rotate(-2deg) scale(.98)',offset:.83},{opacity:1,transform:'none',offset:1}]}
+  else if(i===1){frames=[{opacity:0,transform:'translate('+(j%2?45:-45)+'px,100px) rotate('+(j%2?16:-16)+'deg) scale(.85)',offset:0},{opacity:1,transform:'translate(-4px,-8px) rotate(-3deg) scale(1.02)',offset:.62},{opacity:1,transform:'none',offset:1}]}
+  else{frames=[{opacity:0,clipPath:'inset(0 100% 0 0)',transform:'translateY(5px)',offset:0},{opacity:1,clipPath:'inset(0 0 0 0)',transform:'none',offset:1}]}
+  quoteAnimations.push(span.animate(frames,{duration,delay:j*stagger,fill:'both',easing:i===2?'ease-out':'cubic-bezier(.2,.65,.3,1)'}));
+  if((i===1&&j%5===1)||(i===2&&/hearts|twice|again/.test(word))){const tiny=document.createElement('span');tiny.className='quote-kiss';tiny.innerHTML=heartDoodle;span.append(tiny);quoteAnimations.push(tiny.animate([{opacity:0,transform:'translateY(8px) scale(.3)'},{opacity:.75,transform:'translateY(0) scale(1)'},{opacity:0,transform:'translateY(-15px) scale(.8)'}],{duration:2200,delay:j*stagger+duration,fill:'both'}))}
+ });
+ decorateQuote(total);
+ if(!reduced)quoteAnimations.push(quoteText.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-12px) scale(.98)'}],{duration:exit,delay:enter+hold,fill:'forwards',easing:'ease-in'}));
  quoteTimer=setTimeout(()=>showQuote(i+1,token),total);
 }
 function playQuotes(){if(phase!=='opening')return;phase='quotes';intro.classList.add('hidden');intro.setAttribute('aria-hidden','true');interlude.classList.remove('hidden');interlude.removeAttribute('aria-hidden');showQuote(0,generation)}
