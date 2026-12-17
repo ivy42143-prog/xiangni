@@ -482,7 +482,18 @@ async function post(body) {
   try {
     let response;
     try {
-      response = await fetch(SERVER, {method:'POST', body:JSON.stringify(body), signal:controller.signal});
+      response = await fetch('https://miss-you-notification-relay.elegantorbit8.chatgpt.site/send', {
+        method: 'POST',
+        body: JSON.stringify({
+          pair: cfg.k,
+          side: cfg.m,
+          test: body.topic === mine,
+          title: body.title,
+          message: body.message,
+          click: body.click
+        }),
+        signal: controller.signal
+      });
     } catch {
       throw publishError(controller.signal.aborted ? 'timeout' : 'network');
     }
