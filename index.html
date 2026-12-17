@@ -461,7 +461,50 @@ function showCaption(text,sub){
 $('cap').addEventListener('click',()=>$('cap').classList.remove('show'));
 
 /* 发送：标题和预设话语用对方的语言 */
-async function post(body){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);try{const r=await fetch(SERVER,{method:'POST',body:JSON.stringify(body),signal:controller.signal});if(!r.ok)throw new Error(r.status);const data=await r.json();if(!data.id)throw new Error('Push not confirmed');return data}finally{clearTimeout(timer)}}
+const publishErrors = {
+  zh: {timeout:'发送超时', network:'浏览器未收到发送响应，可能是网络或跨域限制', missing:'服务未返回发送确认', rate:'发送被限流，稍后再试', http:'推送服务拒绝请求'},
+  ru: {timeout:'Время ожидания истекло', network:'Браузер не получил ответ. Возможна проблема с сетью или CORS', missing:'Сервис не подтвердил отправку', rate:'Лимит отправки. Попробуй позже', http:'Сервис отклонил запрос'},
+  en: {timeout:'Send timed out', network:'No send response. Check the network or browser restrictions', missing:'The service did not confirm the send', rate:'Rate limited. Try again later', http:'The push service rejected the request'}
+};
+function publishError(kind, status, code) {
+  const error = new Error(kind);
+  Object.assign(error, {kind, status, code});
+  return error;
+}
+function explainPublishError(error) {
+  const messages = publishErrors[L] || publishErrors.en;
+  const status = error.status ? ' (HTTP ' + error.status + (error.code ? ', ntfy ' + error.code : '') + ')' : '';
+  return (messages[error.kind] || messages.network) + status;
+}
+async function post(body) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 15000);
+  try {
+    let response;
+    try {
+      response = await fetch(SERVER, {method:'POST', body:JSON.stringify(body), signal:controller.signal});
+    } catch {
+      throw publishError(controller.signal.aborted ? 'timeout' : 'network');
+    }
+
+    let data;
+    try {
+      data = await response.json();
+    } catch {
+      if (controller.signal.aborted) throw publishError('timeout');
+    }
+
+    if (!response.ok) {
+      const code = Number.isInteger(data?.code) && data.code >= 10000 && data.code <= 99999 ? data.code : undefined;
+      throw publishError(response.status === 429 ? 'rate' : 'http', response.status, code);
+    }
+
+    if (!data?.id) throw publishError('missing', response.status);
+    return data;
+  } finally {
+    clearTimeout(timer);
+  }
+}
 let busy=false;
 async function send(key,custom){
   const mineText=key!=null?P[L][key]:String(custom||'').trim().slice(0,40);
@@ -473,7 +516,7 @@ async function send(key,custom){
   try{
     await post({topic:to,title:T[TL].notif(cfg.n||T[TL].who),message:theirText,tags:['love'],priority:4,click:link(cfg.k,cfg.m==='1'?'2':'1',cfg.t,cfg.n,cfg.tl,cfg.l)});
     items.unshift({text:mineText,key,at:Date.now(),me:1});saveLog();renderLog();toast(tr('sent'));
-  }catch(e){toast(tr('sendFail'))}finally{setTimeout(()=>busy=false,1200)}
+  }catch(e){toast(explainPublishError(e))}finally{setTimeout(()=>busy=false,1200)}
 }
 $('heart').addEventListener('click',()=>send(sel));
 $('f').addEventListener('submit',e=>{e.preventDefault();const v=$('custom').value;if(v.trim()){send(null,v);$('custom').value=''}});
@@ -486,7 +529,7 @@ $('testMe').onclick=async()=>{
   diag([['wait',tr('d1')]]);
   let r;
   try{r=await post({topic:mine,title:tr('testTitle'),message:tr('testBody'),tags:['love','test'],priority:5})}
-  catch(e){diag([['bad',tr('d1x')]]);return}
+  catch(e){diag([['bad',explainPublishError(e)]]);return}
   testId=r.id;
   const rows=()=>[['ok',tr('d1')],['ok',tr('d2')],testGot?['ok',tr('d3')]:['wait',tr('d3w')]];
   diag(rows(),tr('dTip')(esc(mine)));
