@@ -1,0 +1,59 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>和你过平安夜</title>
+<style>
+body{margin:0;background:#151535;color:#fff2d2;text-align:center;font-family:serif;overflow:hidden}canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}header,footer{position:absolute;width:100%}header{top:9%}small{font:bold 13px monospace;letter-spacing:4px;color:#ffce94}h1{font-size:min(9vw,6vh);letter-spacing:.1em;margin:2vh 0;text-shadow:0 4px #402948}p{font-size:min(4vw,2.5vh);letter-spacing:.14em;margin:0}footer{bottom:8%}button{cursor:pointer;color:#fff7db;background:#bc384f;border:3px solid #54233f;box-shadow:inset 0 3px #ff8790,0 5px #70233d,0 8px #8178ad66;padding:12px 24px;font:bold 16px serif;letter-spacing:2px}button:active{transform:translateY(4px)}
+</style>
+<canvas></canvas><header><small>✦  DEC. 24  ✦</small><h1>和你过平安夜</h1><p>雪落下来的时候，刚好你在身边。</p></header><footer><button>✦ 一起点亮圣诞树</button></footer>
+<script>
+let c=document.querySelector('canvas'),g=c.getContext('2d'),b=document.querySelector('button'),lit=false
+b.onclick=()=>{lit=!lit;b.textContent=lit?'♥ 再许一次愿':'✦ 一起点亮圣诞树';document.querySelector('p').textContent=lit?'愿岁岁平安，年年都有你。':'雪落下来的时候，刚好你在身边。'}
+function box(x,y,w,h,k){g.fillStyle=k;g.fillRect(Math.round(x),Math.round(y),w,h)}
+let colors={x:'#301e38',h:'#593039',a:'#994644',s:'#ffce9f',r:'#ed4154',w:'#fff2cd',p:'#fa8790',d:'#283155',u:'#4c83a2',t:'#efab56'}
+function sprite(x,y,a){a.split('/').forEach((row,j)=>[...row].forEach((v,i)=>{if(colors[v])box(x+i,y+j,1,1,colors[v])}))}
+function person(x,girl,t){
+let y=-43+Math.round(Math.sin(t)*.65)
+g.save();g.translate(x,y);g.scale(girl?-2:2,2)
+sprite(0,0,(girl?'.....www/....wwwww/...rrrrrrr/..rrprrrrrr/.wwwwwwwwwww/.hhhhhhhhhhh/.hahhhhhhhhh/hhahhsshhssh':'...xxxxxxx/..xhhhhhhxx/.xhahhhhhhhx/xhahhhhhhhhhx/xhhhhhhhhhhxx/xhhhhhhhhhxh/xhhhshhssssh/xhhsshsssssx')+'/xhsssssxssxs/xhsssssxssxs/.xsssppsssss/..xsssssssx'.replaceAll(' ',''))
+if(girl)box(0,10,3,8,colors.h)
+sprite(0,12,girl?'..wwwwwwwww/..wwwwwwwwww/.xrrrrwwrrx/.xrprrwwtrx/.xrrrrwwrrx/.xwrrrwwtrx/..rwwwwwwwr':'..rrrrrrrrr/.rrrrrrrrrrr/.xuurruudux/.xuurruutux/.xuurruudux/.xwwrruutux/..ddddddddd')
+sprite(0,19,'...dd...dd/...xx...xx/..xxxx..xxxx')
+g.restore()}
+function frame(){
+let t=Date.now()/700,W=c.width=Math.round(innerWidth/innerHeight*240),H=c.height=240,M=Math.floor(W/2)
+let grad=g.createLinearGradient(0,0,0,180)
+;['#101332','#252557','#664779','#f39998'].forEach((k,i)=>grad.addColorStop(i/3,k));box(0,0,W,H,grad)
+let seed=32,R=()=> (seed=seed*16807%2147483647)/2147483647
+for(let i=0;i<W;i++){let x=R()*W,y=R()*145;box(x,y,1,1,'#fff8');if(i%21==0){box(x-1,y,3,1,'#ffdf99');box(x,y-2,1,5,'#fff4ce')}}
+function tree(x,y,n,main){
+box(x-2,y-11,5,12,'#543044')
+for(let j=0;j<4;j++){
+let l=n*(.19+j*.052)
+for(let i=0;i<l;i+=2){
+let w=Math.floor(i*.94)+2,Y=y-n+j*n*.18+i
+box(x-w,Y,w*2+1,3,main?(i<4?'#e0f4ff':i<l*.67?'#277575':i<l*.85?'#13505d':'#163951'):'#353663')
+if(main&&i>4&&i%6==0)for(let q=-w+2;q<w;q+=7){
+let k=['#ff6470','#ffdb67','#86ffee'][Math.floor(R()*3)],z=Y+Math.round(Math.cos(q/6)*2)
+if(lit){box(x+q-2,z-2,6,6,k+'44');box(x+q,z,2,2,'#fffbc1')}else box(x+q,z,2,2,k)
+}
+}}
+}
+for(let x=0;x<W;x+=7)tree(x,167,15+R()*42,false)
+for(let x=-8;x<W;x+=29){
+box(x,147,25,18,'#633952')
+for(let j=0;j<15;j++){box(x+12-j,133+j,2*j+1,2,'#452943');box(x+10-j,132+j,4,2,'#fff0ed');box(x+12+j,132+j,4,2,'#fff0ed')}
+for(let q of [3,15]){box(x+q,151,6,8,'#ffa351');box(x+q+1,152,4,6,'#fff69f')}
+}
+box(0,164,W,76,'#babee8');for(let x=0;x<W;x+=3)box(x,171+Math.sin(x/22)*3,3,78,'#e3e5ff')
+for(let i=0;i<W;i++)box(R()*W,175+R()*65,R()*5,1,i%2?'#fff':'#cbd1f6')
+g.translate(M,180)
+box(-52,-2,106,5,'#a8acd9')
+tree(26,-3,86,true)
+sprite(21,-101,'.....t/....twt/....twt/ttttwwwtttt/.twwwwwwwt/..twwwwwt/...twwwt/..twwtwwt/..tt...tt/.t.......t')
+if(lit){g.shadowBlur=14;g.shadowColor='gold';box(25,-98,3,4,'#fff');g.shadowBlur=0}
+for(let [x,y,k] of [[30,-14,'#d93256'],[44,-10,'#dc8952'],[21,-9,'#8264aa']]){box(x,y,12,-y,k);box(x+5,y,2,-y,'#ffeb99');box(x-1,y,14,2,'#ffcf68');sprite(x+3,y-3,'tt..tt/twttwt/.tttt')}
+person(-48,false,t);person(lit?-1:3,true,t+.7)
+sprite(-27,-57+Math.sin(t)*2,'.rr.rr/rwrrrrr/rrrrrrr/.rrrrr/..rrr/...r')
+g.translate(-M,-180)
+for(let i=0;i<W*.7;i++){let s=i%5?1:2;box((R()*W+Math.sin(t+i)*4+W)%W,(R()*240+t*(2+R()*4))%240,s,s,'#ffffffbb')}
+}
+frame();setInterval(frame,65)
+</script></html>
