@@ -5,41 +5,41 @@
 canvas{position:fixed;inset:0;width:100%;height:100%;filter:saturate(.75)}
 button{background:none;border:0;color:inherit;cursor:pointer;font:inherit;padding:0}
 header,footer{position:fixed;width:100%;pointer-events:none;text-shadow:0 2px 15px #071224}
-header{top:5%;font:normal min(15vw,8.4vh) Pen;animation:fade 2s both}footer{bottom:5%;font:italic clamp(16px,2.3vh,23px) Georgia}
+header{top:3%;font:normal min(13vw,7.4vh) Pen;animation:fade 2s both}footer{bottom:2.5%;font:italic clamp(16px,2.3vh,23px) Georgia}
 small{font:10px Arial;letter-spacing:.29em;text-transform:uppercase;display:block;margin:12px auto;color:#e1c49d}
 #again{position:fixed;right:3%;top:1.5%;width:44px;height:44px;font-size:22px}
 main,footer{visibility:hidden;opacity:0;transition:opacity .75s}
 .ready main,.ready footer{visibility:visible;opacity:1}
-.card{position:absolute;translate:-50% -50%;width:clamp(37px,min(11vw,5.9vh),64px);aspect-ratio:.76;rotate:var(--angle);padding:3px;background:linear-gradient(135deg,#fff7e7,#cdab84);box-shadow:0 5px 12px #000a,0 0 13px #ffc67747;transition:scale .25s}
-.card:before{content:'';position:absolute;height:36%;width:1px;bottom:100%;left:50%;background:linear-gradient(transparent,#ffda96)}
-.card:after{content:'';position:absolute;top:-2px;left:calc(50% - 3px);width:6px;height:6px;background:#ffd893;border-radius:50%}
-.card:hover,.card:focus-visible{scale:1.12}
-.card span{display:grid;place-items:center;height:100%;background:linear-gradient(145deg,var(--shade),#13121e);outline:1px solid #edcfa180;outline-offset:-3px}
-svg{width:66%;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
-dialog{border:0;color:#422c34;background:#f9edda;width:min(87vw,425px);padding:9px;box-shadow:0 12px 92px #020411ab}
+.card{position:absolute;translate:-50% -50%;width:clamp(24px,min(7.5vw,4.2vh),43px);aspect-ratio:.76;rotate:var(--angle);padding:1px;background:linear-gradient(135deg,#fff3c9,#a47c3a,#ffebaf);box-shadow:0 3px 8px #000a,0 0 9px #ffc67740;transition:scale .25s}
+.card:before{content:'';position:absolute;height:32%;width:1px;bottom:100%;left:50%;background:linear-gradient(#ffedb5,#c59242)}
+.card:after{content:'';position:absolute;top:-2px;left:calc(50% - 2px);width:4px;height:4px;background:#ffd893;border-radius:50%}
+.card span:after{content:"";position:absolute;inset:-11px}.card:hover,.card:focus-visible{scale:1.18}
+.card span{display:grid;place-items:center;height:100%;background:linear-gradient(145deg,#303641,#0c1726);outline:1px solid #edcfa14a;outline-offset:-3px}
+svg{width:70%;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+dialog{border:0;color:#352b20;background:#f9edda;width:min(87vw,425px);padding:9px;box-shadow:0 12px 92px #020411ab}
 dialog[open]{animation:open .52s ease-out}dialog::backdrop{background:#060e20ab;backdrop-filter:blur(5px)}
-article{border:1px solid #c7a77d;background:linear-gradient(145deg,#fff9ec,#f8e5da);padding:clamp(22px,5vh,48px) 8% 20px}
+article{border:1px solid #c7a77d;background:linear-gradient(145deg,#fff9ec,#f1e6cd);padding:clamp(22px,5vh,48px) 8% 20px}
 article svg{width:48px;color:#a07346}p{font:italic clamp(20px,5.5vw,27px)/1.48 Georgia;margin:18px auto;text-wrap:balance}
 #close{position:absolute;right:10px;top:10px;width:42px;height:42px;font-size:23px}
 nav{display:flex;justify-content:center;align-items:center;gap:16px;font-size:20px}nav button{width:46px;height:42px}output{font:12px Georgia;letter-spacing:.15em}
 @keyframes open{from{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.12) rotateY(75deg)}}@keyframes fade{from{opacity:0}}
-@media(max-height:530px){.card{width:7.7vh}footer{bottom:1%;font-size:14px}small{margin:5px}header{top:2%}}</style><canvas></canvas><header>Merry Christmas</header><main></main><footer>Tap a card to open<small id=count>Five wishes for you</small></footer><button id=again aria-label=Replay>↻</button>
+@media(max-height:530px){.card{width:5.8vh}footer{bottom:1%;font-size:14px}small{margin:5px}header{top:2%}}</style><canvas></canvas><header>Merry Christmas</header><main></main><footer>Tap a card to open<small id=count>Five wishes for you</small></footer><button id=again aria-label=Replay>↻</button>
 <dialog aria-label="Christmas wish"><article><button id=close aria-label=Close>×</button><div id=art></div><p></p><nav><button id=prev aria-label=Previous>←</button><output></output><button id=nextCard aria-label=Next>→</button></nav></article></dialog>
 <script>
 const c=document.querySelector('canvas'),g=c.getContext('2d'),bg=document.createElement('canvas'),a=bg.getContext('2d'),$=s=>document.querySelector(s),{sin,cos,PI,random:R}=Math,T=2*PI,arr=(n,f)=>Array.from({length:n},(_,i)=>f(i)),cl=x=>Math.max(0,Math.min(1,x))
 let W,H,X,Y,L,B,start,last=0,bursts=[],next
 function haze(ctx,x,y,r,k){let u=ctx.createRadialGradient(x,y,0,x,y,r);u.addColorStop(0,k);u.addColorStop(1,k.slice(0,7)+'00');ctx.fillStyle=u;ctx.fillRect(x-r,y-r,r*2,r*2)}
-const dots=['#ffb94f','#c4e1ff','#fff3ca','#ff568d','#86eedd'].map(k=>{
+const dots=['#ffb94f','#c4e1ff','#fff3ca','#ffdb92','#ffebbc'].map(k=>{
 let d=document.createElement('canvas'),p=d.getContext('2d');d.width=d.height=64
 let v=p.createRadialGradient(32,32,0,32,32,32);['#ffffff','#fffefa',k+'bb',k+'36',k+'00'].forEach((z,i)=>v.addColorStop([0,.09,.17,.34,1][i],z));p.fillStyle=v;p.fillRect(0,0,64,64);return d})
 function glow(x,y,r,k=0,o=1){g.globalAlpha=cl(o);g.drawImage(dots[k],x-r,y-r,r*2,r*2)}
 function resize(){
-W=innerWidth;H=innerHeight;X=W/2;Y=H*.797;L=Math.min(.556*H,W*1.43);B=Math.min(.36*L,W*.395)
+W=innerWidth;H=innerHeight;X=W/2;Y=H*.818;L=Math.min(.64*H,W*1.7);B=Math.min(.39*L,W*.46)
 let d=Math.min(devicePixelRatio,2,Math.sqrt(3100000/W/H));bg.width=c.width=W*d;bg.height=c.height=H*d;a.scale(d,d);g.scale(d,d)
 let v=a.createLinearGradient(0,0,0,H);['#020612','#061226','#10314a','#061527','#020813'].forEach((k,i)=>v.addColorStop(i/4,k));a.fillStyle=v;a.fillRect(0,0,W,H)
 a.globalCompositeOperation='lighter'
-for(let i=0;i<120;i++){let x=R()*W;haze(a,x,H*(.43-.54*x/W+(R()+R()+R()-1.5)*.15),R()*H*.105,'#8482d809')}
-for(let i=0;i<65;i++){let x=W*(.46+.65*R());haze(a,x,H*(.33+.07*sin(x/W*10)-R()*.12),H*.115,'#13ad8605')}
+for(let i=0;i<120;i++){let x=R()*W;haze(a,x,H*(.43-.54*x/W+(R()+R()+R()-1.5)*.15),R()*H*.105,'#7389ba07')}
+for(let i=0;i<65;i++){let x=W*(.46+.65*R());haze(a,x,H*(.33+.07*sin(x/W*10)-R()*.12),H*.115,'#477cb005')}
 for(let i=0;i<1050;i++){a.fillStyle='rgba(218,233,255,'+R()*.69+')';a.fillRect(R()*W,R()*Y,R()*1.45,.95)}
 a.globalCompositeOperation='source-over'
 for(let j=0;j<3;j++){a.fillStyle=['#12233b','#0b1c31','#051122'][j];for(let x=0;x<W;x++){let u=x/W,y=H*(.645+j*.032-Math.abs(u-.5)*(.23-j*.06)+.033*sin(u*14+j)+.013*sin(u*39+j)+.004*sin(x*.13));a.fillRect(x,y,1.2,H*.73-y);if(j==2&&R()<.38){let h=R()*H*.035;a.beginPath();a.moveTo(x-3,y+3);a.lineTo(x,y-h);a.lineTo(x+3,y+3);a.fill()}}}
@@ -73,19 +73,21 @@ for(let b of bursts){let h=Math.max(0,(now-b.t)/1000);glow(b.x,b.y,b.r, b.k,cl(1
 for(let [q,r,z] of b.p)for(let j=0;j<10;j++){let l=Math.max(0,h-j*.018*(1+z)),v=b.r*r*(1-Math.exp(-l*2));glow(b.x+cos(q)*v,b.y+sin(q)*v+b.r*.28*l*l,2+z*3,b.k,(1-j/11)*cl(1.8-h*.76)*(.75+.25*sin(z*88+t*13))) }}
 for(let [x,y,r,q] of lake)glow(X+x*(B*.28+W*y*.62),Y+H*(y*.19-.025),1+r*5,r>.5?0:1,(.5+.5*sin(t*2+q))*(1-y)*(.3+shine))
 for(let [u,q,r,s,k] of tree){
-let m=cl((f+u-1)*6+shine),angle=q+t*.134,w=B*u*r
+let m=cl((f+u-1)*6+shine),angle=q+t*.075,w=B*u*r
 let x=X+w*cos(angle)+(1-m)*B*sin(q+t)*1.8,y=Y-L*(1-u)+w*.16*sin(angle)+(1-m)*L*(1-u)
-glow(x,y,(1.7+s*5.7)*L/400,k,(.15+.85*m)*cl(u*12+.14)*(.55+.45*sin(q*55+t*(2+s*3)))*(.88+shine*.06))
+glow(x,y,(1.55+s*4.6)*L/400,k,(.15+.85*m)*cl(u*12+.14)*(.55+.45*sin(q*55+t*(2+s*3)))*(.78+shine*.06))
 }
+g.save();g.lineWidth=.72;g.strokeStyle='#ffe0a1';g.globalAlpha=.52;g.beginPath()
+for(let i=0;i<=600*f;i++){let [x,y]=path(i/600);g.lineTo(x,y)}g.stroke();g.restore()
 for(let i=0;i<760*f;i++){let u=i/760,[x,y,z]=path(u),p=sin(i*75.43);glow(x+p*L*.009,y+sin(i*23)*L*.007,3+3*p*p,0,(.24+.19*z)*cl((f-u)*22)*(.8+.2*sin(i+t*4)))}
 g.save();g.globalCompositeOperation='source-over'
 for(let i=0;i<34;i++){
-let u=.1+.88*Math.sqrt(i/34),q=i*2.4+t*.134
+let u=.1+.88*Math.sqrt(i/34),q=i*2.4+t*.075
 if(sin(q)<0)continue
-let x=X+B*u*.94*cos(q),y=Y-L*(1-u)+B*u*.15*sin(q),r=L*(.004+.005*(.5+.5*sin(i*57)))
+let x=X+B*u*.94*cos(q),y=Y-L*(1-u)+B*u*.15*sin(q),r=L*(.003+.0035*(.5+.5*sin(i*57)))
 g.globalAlpha=cl((u+f-1)*8)
-haze(g,x,y,r*4,'#ff4477ce')
-g.fillStyle=i%3?'#ff8eae':'#ffd4dd';g.beginPath();g.arc(x,y,r,0,T);g.fill()
+haze(g,x,y,r*4,'#f8bf617a')
+g.fillStyle=i%3?'#ecc37e':'#fff1cd';g.beginPath();g.arc(x,y,r,0,T);g.fill()
 g.fillStyle='#fff4e1';g.beginPath();g.arc(x-r*.26,y-r*.28,r*.32,0,T);g.fill()
 }
 g.restore()
@@ -124,7 +126,15 @@ el.innerHTML='<span><svg viewBox="0 0 40 40"><path d="'+path+'"/></svg></span>'
 el.onclick=()=>{show(i);letter.style.setProperty('--dx',x*B+'px');letter.style.setProperty('--dy',(Y-L+y*L-H/2)+'px');letter.showModal()}
 $('main').append(el);return el
 })
-function layout(){resize();cards.forEach((e,i)=>{e.style.left=X+B*notes[i][0]+'px';e.style.top=Y-L+L*notes[i][1]+'px'})}
+function layout(){
+resize()
+cards.forEach((e,i)=>{
+let [x,y]=path(1-[.258,.328,.542,.62,.84][i]),d=.82*e.offsetHeight,angle=notes[i][2]*PI/180
+x-=d*sin(angle);y+=d*cos(angle)
+notes[i][0]=(x-X)/B;notes[i][1]=(y-Y+L)/L
+e.style.left=x+'px';e.style.top=y+'px'
+})
+}
 $('#prev').onclick=()=>show(current-1);$('#nextCard').onclick=()=>show(current+1)
 $('#close').onclick=()=>letter.close();letter.onclick=e=>{if(e.target===letter)letter.close()}
 $('#again').onclick=play;c.onpointerdown=e=>burst(e.clientX,e.clientY)
