@@ -1,59 +1,58 @@
-<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>和你过平安夜</title>
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>赠你一场星雪 · 平安夜</title>
 <style>
-body{margin:0;background:#151535;color:#fff2d2;text-align:center;font-family:serif;overflow:hidden}canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}header,footer{position:absolute;width:100%}header{top:9%}small{font:bold 13px monospace;letter-spacing:4px;color:#ffce94}h1{font-size:min(9vw,6vh);letter-spacing:.1em;margin:2vh 0;text-shadow:0 4px #402948}p{font-size:min(4vw,2.5vh);letter-spacing:.14em;margin:0}footer{bottom:8%}button{cursor:pointer;color:#fff7db;background:#bc384f;border:3px solid #54233f;box-shadow:inset 0 3px #ff8790,0 5px #70233d,0 8px #8178ad66;padding:12px 24px;font:bold 16px serif;letter-spacing:2px}button:active{transform:translateY(4px)}
-</style>
-<canvas></canvas><header><small>✦  DEC. 24  ✦</small><h1>和你过平安夜</h1><p>雪落下来的时候，刚好你在身边。</p></header><footer><button>✦ 一起点亮圣诞树</button></footer>
+body{margin:0;background:#020916;color:#ffedc9;text-align:center;overflow:hidden}canvas{position:fixed;inset:0;width:100%;height:100%}header,footer{position:fixed;width:100%;pointer-events:none;text-shadow:0 0 14px #ffbf6777}header{top:6%}footer{bottom:5%}h1{font:normal clamp(24px,4.3vh,46px) Georgia,serif;letter-spacing:.11em;margin:0 0 1.2vh}p{font:clamp(13px,1.9vh,19px) 'Songti SC',serif;letter-spacing:.26em;margin:0}button{pointer-events:auto;color:inherit;background:#07132477;border:1px solid #ebcea566;border-radius:40px;letter-spacing:.19em;font:14px serif;padding:11px 23px;cursor:pointer}button:hover{background:#ffda9b22}small{display:block;font:11px Georgia;letter-spacing:.35em;margin-bottom:1.8vh}
+</style><canvas></canvas><header><h1>Christmas Eve</h1><p>愿岁岁平安，年年都有你</p></header><footer><small>24 &nbsp; DECEMBER</small><button>✧　再看一次</button></footer>
 <script>
-let c=document.querySelector('canvas'),g=c.getContext('2d'),b=document.querySelector('button'),lit=false
-b.onclick=()=>{lit=!lit;b.textContent=lit?'♥ 再许一次愿':'✦ 一起点亮圣诞树';document.querySelector('p').textContent=lit?'愿岁岁平安，年年都有你。':'雪落下来的时候，刚好你在身边。'}
-function box(x,y,w,h,k){g.fillStyle=k;g.fillRect(Math.round(x),Math.round(y),w,h)}
-let colors={x:'#301e38',h:'#593039',a:'#994644',s:'#ffce9f',r:'#ed4154',w:'#fff2cd',p:'#fa8790',d:'#283155',u:'#4c83a2',t:'#efab56'}
-function sprite(x,y,a){a.split('/').forEach((row,j)=>[...row].forEach((v,i)=>{if(colors[v])box(x+i,y+j,1,1,colors[v])}))}
-function person(x,girl,t){
-let y=-43+Math.round(Math.sin(t)*.65)
-g.save();g.translate(x,y);g.scale(girl?-2:2,2)
-sprite(0,0,(girl?'.....www/....wwwww/...rrrrrrr/..rrprrrrrr/.wwwwwwwwwww/.hhhhhhhhhhh/.hahhhhhhhhh/hhahhsshhssh':'...xxxxxxx/..xhhhhhhxx/.xhahhhhhhhx/xhahhhhhhhhhx/xhhhhhhhhhhxx/xhhhhhhhhhxh/xhhhshhssssh/xhhsshsssssx')+'/xhsssssxssxs/xhsssssxssxs/.xsssppsssss/..xsssssssx'.replaceAll(' ',''))
-if(girl)box(0,10,3,8,colors.h)
-sprite(0,12,girl?'..wwwwwwwww/..wwwwwwwwww/.xrrrrwwrrx/.xrprrwwtrx/.xrrrrwwrrx/.xwrrrwwtrx/..rwwwwwwwr':'..rrrrrrrrr/.rrrrrrrrrrr/.xuurruudux/.xuurruutux/.xuurruudux/.xwwrruutux/..ddddddddd')
-sprite(0,19,'...dd...dd/...xx...xx/..xxxx..xxxx')
-g.restore()}
-function frame(){
-let t=Date.now()/700,W=c.width=Math.round(innerWidth/innerHeight*240),H=c.height=240,M=Math.floor(W/2)
-let grad=g.createLinearGradient(0,0,0,180)
-;['#101332','#252557','#664779','#f39998'].forEach((k,i)=>grad.addColorStop(i/3,k));box(0,0,W,H,grad)
-let seed=32,R=()=> (seed=seed*16807%2147483647)/2147483647
-for(let i=0;i<W;i++){let x=R()*W,y=R()*145;box(x,y,1,1,'#fff8');if(i%21==0){box(x-1,y,3,1,'#ffdf99');box(x,y-2,1,5,'#fff4ce')}}
-function tree(x,y,n,main){
-box(x-2,y-11,5,12,'#543044')
-for(let j=0;j<4;j++){
-let l=n*(.19+j*.052)
-for(let i=0;i<l;i+=2){
-let w=Math.floor(i*.94)+2,Y=y-n+j*n*.18+i
-box(x-w,Y,w*2+1,3,main?(i<4?'#e0f4ff':i<l*.67?'#277575':i<l*.85?'#13505d':'#163951'):'#353663')
-if(main&&i>4&&i%6==0)for(let q=-w+2;q<w;q+=7){
-let k=['#ff6470','#ffdb67','#86ffee'][Math.floor(R()*3)],z=Y+Math.round(Math.cos(q/6)*2)
-if(lit){box(x+q-2,z-2,6,6,k+'44');box(x+q,z,2,2,'#fffbc1')}else box(x+q,z,2,2,k)
+const c=document.querySelector('canvas'),g=c.getContext('2d'),bg=document.createElement('canvas'),a=bg.getContext('2d'),$=s=>document.querySelector(s),{sin,cos,PI,random:R}=Math,T=2*PI,arr=(n,f)=>Array.from({length:n},(_,i)=>f(i)),cl=x=>Math.max(0,Math.min(1,x))
+let W,H,X,Y,L,B,start,last=0,bursts=[],next
+function haze(ctx,x,y,r,k){let u=ctx.createRadialGradient(x,y,0,x,y,r);u.addColorStop(0,k);u.addColorStop(1,k.slice(0,7)+'00');ctx.fillStyle=u;ctx.fillRect(x-r,y-r,r*2,r*2)}
+const dots=['#ffb94f','#c4e1ff','#fff3ca','#ffacc0','#86eedd'].map(k=>{
+let d=document.createElement('canvas'),p=d.getContext('2d');d.width=d.height=64
+let v=p.createRadialGradient(32,32,0,32,32,32);['#ffffff','#fffefa',k+'bb',k+'36',k+'00'].forEach((z,i)=>v.addColorStop([0,.09,.17,.34,1][i],z));p.fillStyle=v;p.fillRect(0,0,64,64);return d})
+function glow(x,y,r,k=0,o=1){g.globalAlpha=cl(o);g.drawImage(dots[k],x-r,y-r,r*2,r*2)}
+function resize(){
+W=innerWidth;H=innerHeight;X=W/2;Y=H*.797;L=Math.min(.556*H,W*1.43);B=Math.min(.326*L,W*.37)
+let d=Math.min(devicePixelRatio,2,Math.sqrt(3100000/W/H));bg.width=c.width=W*d;bg.height=c.height=H*d;a.scale(d,d);g.scale(d,d)
+let v=a.createLinearGradient(0,0,0,H);['#020612','#061226','#10314a','#061527','#020813'].forEach((k,i)=>v.addColorStop(i/4,k));a.fillStyle=v;a.fillRect(0,0,W,H)
+a.globalCompositeOperation='lighter'
+for(let i=0;i<215;i++){let x=R()*W;haze(a,x,H*(.43-.54*x/W+(R()+R()+R()-1.5)*.15),R()*H*.105,'#8482d809')}
+for(let i=0;i<65;i++){let x=W*(.46+.65*R());haze(a,x,H*(.33+.07*sin(x/W*10)-R()*.12),H*.115,'#13ad8605')}
+for(let i=0;i<2400;i++){a.fillStyle='rgba(218,233,255,'+R()*.69+')';a.fillRect(R()*W,R()*Y,R()*1.45,.95)}
+a.globalCompositeOperation='source-over'
+for(let j=0;j<3;j++){a.fillStyle=['#12233b','#0b1c31','#051122'][j];for(let x=0;x<W;x++){let u=x/W,y=H*(.645+j*.032-Math.abs(u-.5)*(.23-j*.06)+.033*sin(u*14+j)+.013*sin(u*39+j)+.004*sin(x*.13));a.fillRect(x,y,1.2,H*.73-y);if(j==2&&R()<.38){let h=R()*H*.035;a.beginPath();a.moveTo(x-3,y+3);a.lineTo(x,y-h);a.lineTo(x+3,y+3);a.fill()}}}
+a.fillStyle='#061525';a.fillRect(0,H*.728,W,H*.08);haze(a,X,Y,L*.58,'#b0ceea26')
+for(let i=0;i<4800;i++){let x=R()*W,y=H*(.73+R()*.27);a.fillStyle='rgba(175,212,241,'+R()*.13+')';a.fillRect(x,y,R()*W*.018,.7)}
+bursts=[]
 }
-}}
+const tree=arr(3900,i=>{let u=R()**.73;return [u,R()*T,(.35+.65*Math.sqrt(R()))*(.78+.22*((u*9)%1)),R()**5,i%7<3?0:i%7<5?1:2]}),snow=arr(330,()=>[R(),R(),R()]),lake=arr(950,()=>[R()*2-1,R(),R(),R()*T])
+function path(u){let v=1-u,q=v*T*3.45;return [X+B*(v+.035)*sin(q),Y-L*u+B*v*.14*cos(q),cos(q)]}
+function star(x,y,s){
+glow(x,y,s*3,0,.49);glow(x,y,s*1.28);g.fillStyle='#fffad9';g.beginPath();for(let i=0;i<16;i++){let r=s*(i%2?.08:i%4?.32:1);g.lineTo(x+r*cos(i*PI/8),y+r*sin(i*PI/8))}g.fill()
 }
-for(let x=0;x<W;x+=7)tree(x,167,15+R()*42,false)
-for(let x=-8;x<W;x+=29){
-box(x,147,25,18,'#633952')
-for(let j=0;j<15;j++){box(x+12-j,133+j,2*j+1,2,'#452943');box(x+10-j,132+j,4,2,'#fff0ed');box(x+12+j,132+j,4,2,'#fff0ed')}
-for(let q of [3,15]){box(x+q,151,6,8,'#ffa351');box(x+q+1,152,4,6,'#fff69f')}
+function burst(x,y){
+bursts.push({x,y,t:performance.now(),k:Math.floor(R()*5),r:Math.min(W*.215,H*.184),p:arr(82,i=>[T*i/82+R()*.04,.34+R()*.8,R()])})
 }
-box(0,164,W,76,'#babee8');for(let x=0;x<W;x+=3)box(x,171+Math.sin(x/22)*3,3,78,'#e3e5ff')
-for(let i=0;i<W;i++)box(R()*W,175+R()*65,R()*5,1,i%2?'#fff':'#cbd1f6')
-g.translate(M,180)
-box(-52,-2,106,5,'#a8acd9')
-tree(26,-3,86,true)
-sprite(21,-101,'.....t/....twt/....twt/ttttwwwtttt/.twwwwwwwt/..twwwwwt/...twwwt/..twwtwwt/..tt...tt/.t.......t')
-if(lit){g.shadowBlur=14;g.shadowColor='gold';box(25,-98,3,4,'#fff');g.shadowBlur=0}
-for(let [x,y,k] of [[30,-14,'#d93256'],[44,-10,'#dc8952'],[21,-9,'#8264aa']]){box(x,y,12,-y,k);box(x+5,y,2,-y,'#ffeb99');box(x-1,y,14,2,'#ffcf68');sprite(x+3,y-3,'tt..tt/twttwt/.tttt')}
-person(-48,false,t);person(lit?-1:3,true,t+.7)
-sprite(-27,-57+Math.sin(t)*2,'.rr.rr/rwrrrrr/rrrrrrr/.rrrrr/..rrr/...r')
-g.translate(-M,-180)
-for(let i=0;i<W*.7;i++){let s=i%5?1:2;box((R()*W+Math.sin(t+i)*4+W)%W,(R()*240+t*(2+R()*4))%240,s,s,'#ffffffbb')}
+function play(){start=performance.now();next=1.23;bursts=[]}
+function draw(now){
+requestAnimationFrame(draw);if(now-last<25)return;last=now
+let t=(now-start)/1000,f=cl((t-1.05)/4.25),shine=cl((t-5.25)*2)
+g.globalAlpha=1;g.globalCompositeOperation='source-over';g.drawImage(bg,0,0,W,H);g.globalCompositeOperation='lighter'
+if(t>=next){let side=next<2?-1:next<3?1:R()<.5?-1:1;burst(X+side*Math.min(.335*W,L*.79),H*(.255+R()*.15));next+=t<6?1.16:3.7}
+bursts=bursts.filter(b=>now-b.t<2900)
+for(let b of bursts){let h=Math.max(0,(now-b.t)/1000);glow(b.x,b.y,b.r, b.k,cl(1-h*3))
+for(let [q,r,z] of b.p)for(let j=0;j<10;j++){let l=Math.max(0,h-j*.018*(1+z)),v=b.r*r*(1-Math.exp(-l*2));glow(b.x+cos(q)*v,b.y+sin(q)*v+b.r*.28*l*l,2+z*3,b.k,(1-j/11)*cl(1.8-h*.76)*(.75+.25*sin(z*88+t*13))) }}
+for(let [x,y,r,q] of lake)glow(X+x*(B*.28+W*y*.62),Y+H*(y*.19-.025),1+r*5,r>.5?0:1,(.5+.5*sin(t*2+q))*(1-y)*(.3+shine))
+for(let [u,q,r,s,k] of tree){
+let m=cl((f+u-1)*6),angle=q+t*.134,w=B*u*r
+let x=X+w*cos(angle)+(1-m)*B*sin(q+t)*1.8,y=Y-L*(1-u)+w*.16*sin(angle)+(1-m)*L*(1-u)
+glow(x,y,(1.9+s*7.6)*L/400,k,(.15+.85*m)*(.55+.45*sin(q*55+t*(2+s*3)))*(1+shine*.5))
 }
-frame();setInterval(frame,65)
+for(let i=0;i<1150*f;i++){let u=i/1150,[x,y,z]=path(u),p=sin(i*75.43);glow(x+p*L*.009,y+sin(i*23)*L*.007,3+3*p*p,0,(.34+.29*z)*(.8+.2*sin(i+t*4)))}
+function comet(h){if(h<1.05){let v=h/1.05;return [-20+(X+20)*v,Y-H*.36*(1-v)**2+H*.05*sin(v*T)]}return path(cl((h-1.05)/4.25))}
+if(t<6)for(let i=0;i<330;i++){let h=i/330,[x,y]=comet(t-h*.67);glow(x+sin(i*32)*h*16,y+cos(i*17)*h*16,9-h*6,0,(1-h)*cl(6-t))}
+let [x,y]=comet(t);star(x,y,L*(.063+.008*sin(t*4)+.09*Math.exp(-((t-5.35)**2)*18)))
+for(let [u,v,r] of snow)glow((u*W+12*sin(t*.55+v*54)+W)%W,(v*H+t*(7+r*21))%H,1+r*r*6,1,.23+r*.46)
+$('header').style.opacity=cl((t-5.4)*.8);$('footer').style.opacity=cl(t-6)
+}
+onresize=resize;resize();play();$('button').onclick=play;c.onpointerdown=e=>burst(e.clientX,e.clientY);requestAnimationFrame(draw)
 </script></html>
