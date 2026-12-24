@@ -1,12 +1,25 @@
 <!doctype html><html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Christmas Eve With You</title>
 <style>
 body{margin:0;background:#020916;color:#ffedc9;text-align:center;overflow:hidden}canvas{position:fixed;inset:0;width:100%;height:100%}header,footer{position:fixed;width:100%;pointer-events:none;text-shadow:0 0 14px #ffbf6777}header,footer{opacity:0}header{top:6%}footer{bottom:5%}h1{font:normal clamp(24px,4.3vh,46px) Georgia,serif;letter-spacing:.11em;margin:0 0 1.2vh}p{font:clamp(13px,1.9vh,19px) 'Songti SC',serif;letter-spacing:.08em;margin:0}button{pointer-events:auto;color:inherit;background:#07132477;border:1px solid #ebcea566;border-radius:40px;letter-spacing:.19em;font:14px serif;padding:11px 23px;cursor:pointer}button:hover{background:#ffda9b22}small{display:block;font:11px Georgia;letter-spacing:.35em;margin-bottom:1.8vh}
-</style><canvas></canvas><header><h1>Christmas Eve</h1><p>Every Christmas Eve, with you.</p></header><footer><small>24 &nbsp; DECEMBER</small><button>✧　Replay</button></footer>
+footer{bottom:3.5%}#mail{background:none;border:none;padding:5px;letter-spacing:.14em;font:italic 17px Georgia;color:#ffe4df}
+.envelope{display:block;position:relative;margin:0 auto 9px;width:clamp(58px,10vh,92px);aspect-ratio:1.55;background:linear-gradient(32deg,#ffded6 49%,transparent 50%),linear-gradient(-32deg,#ffebe1 49%,#be7776 50%);border-radius:4px;box-shadow:0 0 22px #ff99986b;perspective:400px}
+.envelope:before{content:'';position:absolute;inset:0;background:linear-gradient(#fff8ea,#ffc1b5);clip-path:polygon(0 0,100% 0,50% 68%);transform-origin:top;transition:transform .45s}
+.envelope:after{content:'✦';position:absolute;top:55%;left:50%;transform:translate(-50%,-50%);background:#af3e56;color:#ffdf98;border:2px double #da7b77;width:20px;height:20px;line-height:20px;border-radius:50%;transition:.25s}
+.open .envelope:before{transform:rotateX(178deg)}.open .envelope:after{opacity:0}
+dialog{padding:0;background:transparent;border:none;overflow:visible}dialog::backdrop{background:#02081999;backdrop-filter:blur(4px)}
+#note{box-sizing:border-box;position:relative;width:min(83vw,430px);padding:clamp(36px,7vh,70px) 12px;border:1px solid #c69866;outline:1px solid #c6986677;outline-offset:-9px;background:linear-gradient(140deg,#fff5e6,#fffaf1,#ffdcd4);color:#842e43;box-shadow:0 20px 90px #11061480;font:italic clamp(22px,6.3vw,33px)/1.5 Georgia;animation:rise .72s ease-out}
+#note:before,#note:after{display:block;color:#be8950;font:18px Georgia;content:'✧　✦　✧';margin:12px}#note:after{content:'❄'}
+#close,#again{position:absolute;background:none;border:none;color:#98405a;padding:10px;right:4px;top:2px;font:24px Georgia}
+#again{transform:translateY(-6vh);color:#ffe7c7;top:2vh;right:3vw;font-size:21px}
+@keyframes rise{from{opacity:0;transform:translateY(34vh) scale(.22) rotate(-5deg)}}
+</style><canvas></canvas><header><h1>Christmas Eve</h1><small>24 &nbsp; DECEMBER</small><button id="again" aria-label="Replay">↻</button></header>
+<footer><button id="mail"><span class="envelope"></span>Open your letter</button></footer>
+<dialog aria-label="Christmas letter"><div id="note"><button id="close" aria-label="Close">×</button><span>Merry Christmas<br>to the love of my life</span></div></dialog>
 <script>
 const c=document.querySelector('canvas'),g=c.getContext('2d'),bg=document.createElement('canvas'),a=bg.getContext('2d'),$=s=>document.querySelector(s),{sin,cos,PI,random:R}=Math,T=2*PI,arr=(n,f)=>Array.from({length:n},(_,i)=>f(i)),cl=x=>Math.max(0,Math.min(1,x))
 let W,H,X,Y,L,B,start,last=0,bursts=[],next
 function haze(ctx,x,y,r,k){let u=ctx.createRadialGradient(x,y,0,x,y,r);u.addColorStop(0,k);u.addColorStop(1,k.slice(0,7)+'00');ctx.fillStyle=u;ctx.fillRect(x-r,y-r,r*2,r*2)}
-const dots=['#ffb94f','#c4e1ff','#fff3ca','#ffacc0','#86eedd'].map(k=>{
+const dots=['#ffb94f','#c4e1ff','#fff3ca','#ff568d','#86eedd'].map(k=>{
 let d=document.createElement('canvas'),p=d.getContext('2d');d.width=d.height=64
 let v=p.createRadialGradient(32,32,0,32,32,32);['#ffffff','#fffefa',k+'bb',k+'36',k+'00'].forEach((z,i)=>v.addColorStop([0,.09,.17,.34,1][i],z));p.fillStyle=v;p.fillRect(0,0,64,64);return d})
 function glow(x,y,r,k=0,o=1){g.globalAlpha=cl(o);g.drawImage(dots[k],x-r,y-r,r*2,r*2)}
@@ -24,7 +37,7 @@ a.fillStyle='#061525';a.fillRect(0,H*.728,W,H*.08);haze(a,X,Y,L*.58,'#b0ceea26')
 for(let i=0;i<4800;i++){let x=R()*W,y=H*(.73+R()*.27);a.fillStyle='rgba(175,212,241,'+R()*.13+')';a.fillRect(x,y,R()*W*.018,.7)}
 bursts=[]
 }
-const tree=arr(3900,i=>{let u=R()**.73;return [u,R()*T,(.35+.65*Math.sqrt(R()))*(.78+.22*((u*9)%1)),R()**5,i%7<3?0:i%7<5?1:2]}),snow=arr(330,()=>[R(),R(),R()]),lake=arr(950,()=>[R()*2-1,R(),R(),R()*T])
+const tree=arr(5100,i=>{let u=R()**.85;return [u,R()*T,(.42+.58*Math.sqrt(R()))*(.82+.18*((u*8)%1)),R()**5,i%9<4?3:i%9<7?0:2]}),snow=arr(330,()=>[R(),R(),R()]),lake=arr(950,()=>[R()*2-1,R(),R(),R()*T])
 function path(u){let v=1-u,q=v*T*3.45;return [X+B*(v+.035)*sin(q),Y-L*u+B*v*.14*cos(q),cos(q)]}
 function star(x,y,s){
 
@@ -34,50 +47,6 @@ g.fillStyle='#ffcd54';g.beginPath()
 for(let i=0;i<10;i++){let q=i*PI/5-PI/2,r=s*(i%2?.405:1);g.lineTo(x+r*cos(q),y+r*sin(q))}
 g.closePath();g.fill();g.shadowBlur=0
 for(let i=0;i<5;i++){let q=i*T/5-PI/2;g.fillStyle='#fff5b9';g.beginPath();g.moveTo(x,y);g.lineTo(x+s*cos(q),y+s*sin(q));g.lineTo(x+s*.405*cos(q+.628),y+s*.405*sin(q+.628));g.fill()}
-g.restore()
-}
-function petal(u){
-let t=u<.49?u/.49:(u-.49)/.51,s=1-t
-function bez(a,b,c,d){return s*s*s*a+3*s*s*t*b+3*s*t*t*c+t*t*t*d}
-return u<.49?[bez(0,.29,1,1),bez(-.48,-.98,-.85,-.29)]:[bez(1,1,.38,0),bez(-.29,.17,.55,.91)]
-}
-const dust=arr(380,()=>[R(),R(),R(),R()])
-function heart(h){
-if(h<=0||h>4.35)return
-let p=cl(h/1.16),open=1-(1-p)**3,r=Math.min(W*.405,H*.178)*open*(1+.022*sin(h*4)),fade=cl((4.35-h)/1.3),fall=cl((h-2.7)/1.65)**2
-g.save();g.translate(X,Y-L-open*H*.048)
-g.globalAlpha=fade*open;haze(g,0,0,r*1.4,'#ec267128')
-g.lineJoin='round';g.lineCap='round'
-for(let side of [-1,1]){
-g.save();g.scale(side,1)
-let end=cl((h-.12)/1.13)
-g.beginPath()
-for(let i=0;i<=200;i++){
-let [x,y]=petal(i*end/200);g.lineTo(x*r,y*r)
-}
-for(let [size,color] of [[16,'#ff16601c'],[7,'#ff266642'],[3,'#ff398499'],[1.2,'#ffc2dd']]){
-g.globalAlpha=cl((3.1-h)*2)*open;g.strokeStyle=color;g.lineWidth=size;g.stroke()
-}
-for(let i=0;i<=180;i++){
-let u=i/180,[x,y]=petal(u),light=cl((end-u)*20+.4)*fade*open
-x=x*r+fall*26*sin(i*32);y=y*r+fall*(48+39*cos(i*71))
-let pulse=.5+.5*sin(i*43+h*5)
-glow(x,y,2+pulse*5,3,light*(.4+pulse*.55))
-if(i%29===12){
-g.globalAlpha=light*pulse;g.fillStyle='#ffe1ed'
-g.beginPath();for(let j=0;j<8;j++){let d=j%2?1:5+pulse*5;g.lineTo(x+d*cos(j*PI/4)*.67,y+d*sin(j*PI/4))}g.fill()
-}
-}
-if(end<1){let [x,y]=petal(end);glow(x*r,y*r,20,3,open)}
-g.restore()
-}
-for(let [u,v,w,z] of dust){
-let [x,y]=petal(u),d=.79+.45*v,alpha=fade*open*(.45+.4*sin(z*53+h*5))
-x*=w>.5?1:-1
-let a=x*r*d+fall*50*sin(z*93),b=y*r*d+fall*110*w
-if(h<1.1){g.globalAlpha=.36*alpha*(1-h/1.1);g.strokeStyle='#ff73ad';g.beginPath();g.moveTo(a,b);g.lineTo(a*.66,b*.66);g.stroke()}
-glow(a,b,2+z*5,3,alpha)
-}
 g.restore()
 }
 function burst(x,y){
@@ -93,12 +62,23 @@ bursts=bursts.filter(b=>now-b.t<2900)
 for(let b of bursts){let h=Math.max(0,(now-b.t)/1000);glow(b.x,b.y,b.r, b.k,cl(1-h*3))
 for(let [q,r,z] of b.p)for(let j=0;j<10;j++){let l=Math.max(0,h-j*.018*(1+z)),v=b.r*r*(1-Math.exp(-l*2));glow(b.x+cos(q)*v,b.y+sin(q)*v+b.r*.28*l*l,2+z*3,b.k,(1-j/11)*cl(1.8-h*.76)*(.75+.25*sin(z*88+t*13))) }}
 for(let [x,y,r,q] of lake)glow(X+x*(B*.28+W*y*.62),Y+H*(y*.19-.025),1+r*5,r>.5?0:1,(.5+.5*sin(t*2+q))*(1-y)*(.3+shine))
-let dim=cl((t-5.85)*2)*cl((10-t)*1.5);for(let [u,q,r,s,k] of tree){
-let m=cl((f+u-1)*6),angle=q+t*.134,w=B*u*r
+for(let [u,q,r,s,k] of tree){
+let m=cl((f+u-1)*6+shine),angle=q+t*.134,w=B*u*r
 let x=X+w*cos(angle)+(1-m)*B*sin(q+t)*1.8,y=Y-L*(1-u)+w*.16*sin(angle)+(1-m)*L*(1-u)
-glow(x,y,(1.9+s*7.6)*L/400,k,(.15+.85*m)*cl((u-.015)*12)*(.55+.45*sin(q*55+t*(2+s*3)))*(1+shine*.5)*(1-.83*dim*cl((.32-u)*8)))
+glow(x,y,(1.8+s*6.5)*L/400,k,(.15+.85*m)*cl(u*12+.14)*(.55+.45*sin(q*55+t*(2+s*3)))*(1+shine*.12))
 }
 for(let i=0;i<1150*f;i++){let u=i/1150,[x,y,z]=path(u),p=sin(i*75.43);glow(x+p*L*.009,y+sin(i*23)*L*.007,3+3*p*p,0,(.24+.19*z)*cl((f-u)*22)*(.8+.2*sin(i+t*4)))}
+g.save();g.globalCompositeOperation='source-over'
+for(let i=0;i<82;i++){
+let u=.1+.88*Math.sqrt(i/82),q=i*2.4+t*.134
+if(sin(q)<0)continue
+let x=X+B*u*.94*cos(q),y=Y-L*(1-u)+B*u*.15*sin(q),r=L*(.004+.005*(.5+.5*sin(i*57)))
+g.globalAlpha=cl((u+f-1)*8)
+haze(g,x,y,r*4,'#ff4477ce')
+g.fillStyle=i%3?'#ff8eae':'#ffd4dd';g.beginPath();g.arc(x,y,r,0,T);g.fill()
+g.fillStyle='#fff4e1';g.beginPath();g.arc(x-r*.26,y-r*.28,r*.32,0,T);g.fill()
+}
+g.restore()
 function comet(h){if(h<1.05){let v=h/1.05;return [-20+(X+20)*v,Y-H*.36*(1-v)**2+H*.05*sin(v*T)+v*B*.14*cos(T*3.45)]}return path(cl((h-1.05)/4.25))}
 
 if(t<5.8){
@@ -107,10 +87,16 @@ for(let i=0;i<88;i++){let h=i/88,[x,y]=comet(t-h*.45),[xx,yy]=comet(t-(i+1)/88*.
 g.globalAlpha=(1-h)*cl((5.8-t)*2);g.lineWidth=2.4*(1-h)+.25;g.beginPath();g.moveTo(x,y);g.lineTo(xx,yy);g.stroke()
 g.fillRect(x+sin(i*76)*h*13,y+cos(i*17)*h*13,1.6,1.6)}
 g.restore()}
-heart(t-5.85)
+
 let [x,y]=comet(t);star(x,y,L*(.027+.017*shine+.002*sin(t*4)))
 for(let [u,v,r] of snow)glow((u*W+12*sin(t*.55+v*54)+W)%W,(v*H+t*(7+r*21))%H,1+r*r*6,1,.23+r*.46)
-$('header').style.opacity=cl((t-9.86)*.8);$('footer').style.opacity=cl(t-10)
+$('header').style.opacity=cl((t-5.35)*.8);$('footer').style.opacity=cl(t-5.65);$('#mail').disabled=t<5.7;$('#again').disabled=t<5.4
 }
-onresize=resize;resize();play();$('button').onclick=play;c.onpointerdown=e=>burst(e.clientX,e.clientY);requestAnimationFrame(draw)
+onresize=resize;resize();play();$('#again').onclick=play;
+const letter=$('dialog'),mail=$('#mail')
+mail.onclick=()=>{if(mail.classList.contains('open'))return;mail.classList.add('open');setTimeout(()=>letter.showModal(),400)}
+$('#close').onclick=()=>letter.close()
+letter.onclick=e=>{if(e.target===letter)letter.close()}
+letter.onclose=()=>mail.classList.remove('open')
+c.onpointerdown=e=>burst(e.clientX,e.clientY);requestAnimationFrame(draw)
 </script></html>
